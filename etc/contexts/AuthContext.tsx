@@ -2,7 +2,7 @@ import React from "react";
 
 interface AuthContextProps {
   isLoading: boolean;
-  session: null;
+  session: StringOrNull;
 }
 
 const AuthContext = React.createContext<AuthContextProps>({
@@ -16,11 +16,19 @@ interface Props {
 
 export const AuthProvider = ({ children }: Props) => {
   const [isLoading, setIsLoading] = React.useState(true);
+  const [session, setSession] = React.useState("3!23$!241");
+
+  React.useEffect(() => {
+    setTimeout(() => {
+      // setIsLoading(false);
+    }, 3000);
+  }, []);
 
   const value = {
     isLoading,
-    session: null,
+    session,
   };
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
