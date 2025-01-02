@@ -85,15 +85,15 @@ export default function SignIn() {
             </Button>
 
             <VStack space="lg">
-              <Text className="text-sm font-montserrat-light text-center">
+              <Text className="text-xs font-montserrat-light text-center">
                 By Signing Up I agree to Siphile’s Terms of service and Privacy
                 Policy.
               </Text>
               <HStack className="items-center justify-center">
-                <Text className="text-sm font-montserrat-light text-center">
+                <Text className="text-xs font-montserrat-light text-center">
                   I have don't have an account.
                 </Text>
-                <Link href="/signin" className="text-sm font-extra">
+                <Link href="/signup" className="text-xs font-extra">
                   Sign up
                 </Link>
               </HStack>
@@ -103,5 +103,4 @@ export default function SignIn() {
       </ScrollView>
     </SafeAreaView>
   );
-  <View />;
 }
