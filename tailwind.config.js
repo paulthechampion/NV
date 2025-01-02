@@ -1,4 +1,5 @@
 import gluestackPlugin from "@gluestack-ui/nativewind-utils/tailwind-plugin";
+const { Colors } = require("./etc/theme/colors");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -8,6 +9,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        ...Colors,
         primary: {
           0: "rgb(var(--color-primary-0)/<alpha-value>)",
           50: "rgb(var(--color-primary-50)/<alpha-value>)",

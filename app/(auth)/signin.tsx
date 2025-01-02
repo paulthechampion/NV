@@ -19,7 +19,7 @@ export default function SignIn() {
   return (
     <SafeAreaView className="flex-1">
       <ScrollView bounces={false} className="flex-1">
-        <View className="w-full h-[49]" />
+        <View className="w-full h-[20]" />
         <Text
           style={{
             textAlign: "center",
@@ -37,7 +37,7 @@ export default function SignIn() {
           <VStack space="lg">
             <Input className="h-[60] rounded">
               <InputField
-                className="font-montserrat-light"
+                className="font-montserrat-light text-xs"
                 placeholder="Email"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -46,7 +46,7 @@ export default function SignIn() {
 
             <Input className="h-[60] rounded-lg">
               <InputField
-                className="font-montserrat-light"
+                className="font-montserrat-light text-xs"
                 placeholder="Password"
                 type={showPassword ? "text" : "password"}
               />
@@ -56,16 +56,20 @@ export default function SignIn() {
             </Input>
 
             <Button size="xl" className="h-[60] rounded-lg">
-              <ButtonText>Log in</ButtonText>
+              <ButtonText className="text-xs color-gold">Log in</ButtonText>
             </Button>
 
-            <Text className="text-center font-montserrat-medium">or</Text>
+            <Text className="text-center font-montserrat-medium text-xs">
+              or
+            </Text>
 
             <Button
               variant="outline"
               className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
             >
-              <Text className="font-montserrat-light">Login with Google</Text>
+              <Text className="font-montserrat-light text-xs">
+                Login with Google
+              </Text>
               <Image
                 size="xs"
                 source={require("@/assets/images/google-icon-small.png")}
@@ -76,7 +80,9 @@ export default function SignIn() {
               className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
             >
               {/* <HStack > */}
-              <Text className="font-montserrat-light">Login with Apple</Text>
+              <Text className="font-montserrat-light text-xs">
+                Login with Apple
+              </Text>
               <Image
                 size="xs"
                 source={require("@/assets/images/apple-icon-small.png")}
