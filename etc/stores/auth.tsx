@@ -12,7 +12,7 @@ interface AuthStates {
 }
 
 interface AuthActions {
-  signIn: (user: { email: string; password: string }) => void;
+  signIn: (user: { email: string; password: string }, cb: () => void) => void;
   checkSession: () => void;
   onRehydrate: (hasHydrated: boolean) => void;
 }
@@ -37,8 +37,9 @@ export const useAuthStore = create<AuthStore>()(
           console.log("Session check completed");
         }, 3000);
       },
-      signIn: (user) => {
-        // set({ session: user.email });
+      signIn: (user, cb) => {
+        set({ session: user.email });
+        cb();
       },
       signOut: () => {
         set({ session: null });

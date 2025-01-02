@@ -4,13 +4,35 @@ import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
+import { useAuthStore } from "@/etc/stores/auth";
 import { Ionicons } from "@expo/vector-icons";
-import { Link } from "expo-router";
-import React from "react";
+import { Link, router } from "expo-router";
+import React, { useState } from "react";
 import { SafeAreaView, ScrollView, Text, View } from "react-native";
 
 export default function SignIn() {
-  const [showPassword, setShowPassword] = React.useState(false);
+  const { signIn } = useAuthStore();
+
+  const [input, setInput] = useState<{
+    email: string;
+    password: string;
+  } | null>(null);
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const onPressLogin = () => {
+    // if (input?.email && input?.password) {
+    signIn(
+      {
+        email: input?.email || "test@nv.com",
+        password: input?.password || "texttext",
+      },
+      () => {
+        router.replace("/");
+      }
+    );
+    // }
+  };
 
   const onPressPasswordToggle = () => {
     setShowPassword((prev) => !prev);
@@ -55,7 +77,11 @@ export default function SignIn() {
               </InputSlot>
             </Input>
 
-            <Button size="xl" className="h-[60] rounded-lg">
+            <Button
+              size="xl"
+              className="h-[60] rounded-lg"
+              onPress={onPressLogin}
+            >
               <ButtonText className="text-xs color-gold">Log in</ButtonText>
             </Button>
 

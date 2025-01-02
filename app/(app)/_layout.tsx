@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { ImageBackground, SafeAreaView, StyleSheet, Text } from "react-native";
-import { Redirect, Stack } from "expo-router";
+import { Redirect, Slot, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 import { useAuthStore } from "@/etc/stores/auth";
@@ -17,6 +17,10 @@ export default function AuthLayout() {
       checkSession();
     }
   }, [hasHydrated]);
+
+  useEffect(() => {
+    console.log("session", session);
+  }, [session]);
 
   /**
    * While waiting for the store to hydrate show
@@ -60,5 +64,5 @@ export default function AuthLayout() {
    * If the session is loaded and available,
    * mount the main application stack.
    */
-  return <Stack />;
+  return <Slot />;
 }
