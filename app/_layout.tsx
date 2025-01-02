@@ -1,11 +1,32 @@
 import "@/global.css";
 import React from "react";
 import { useFonts } from "expo-font";
+import {
+  useFonts as useGoogleFonts,
+  Montserrat_100Thin,
+  Montserrat_200ExtraLight,
+  Montserrat_300Light,
+  Montserrat_400Regular,
+  Montserrat_500Medium,
+  Montserrat_600SemiBold,
+  Montserrat_700Bold,
+  Montserrat_800ExtraBold,
+  Montserrat_900Black,
+  Montserrat_100Thin_Italic,
+  Montserrat_200ExtraLight_Italic,
+  Montserrat_300Light_Italic,
+  Montserrat_400Regular_Italic,
+  Montserrat_500Medium_Italic,
+  Montserrat_600SemiBold_Italic,
+  Montserrat_700Bold_Italic,
+  Montserrat_800ExtraBold_Italic,
+  Montserrat_900Black_Italic,
+} from "@expo-google-fonts/montserrat";
 import { Slot, SplashScreen } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
-import { AuthProvider } from "@/etc/contexts/AuthContext";
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
+import { AuthProvider } from "@/etc/stores/auth";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -14,14 +35,43 @@ export default function RootLayout() {
     "Kenia-Regular": require("@/assets/fonts/Kenia-Regular.ttf"),
   });
 
+  /**
+   * Load Montserrat font from Google Fonts
+   */
+  const [googleFontsLoaded, googleFontsError] = useGoogleFonts({
+    Montserrat_100Thin,
+    Montserrat_200ExtraLight,
+    Montserrat_300Light,
+    Montserrat_400Regular,
+    Montserrat_500Medium,
+    Montserrat_600SemiBold,
+    Montserrat_700Bold,
+    Montserrat_800ExtraBold,
+    Montserrat_900Black,
+    Montserrat_100Thin_Italic,
+    Montserrat_200ExtraLight_Italic,
+    Montserrat_300Light_Italic,
+    Montserrat_400Regular_Italic,
+    Montserrat_500Medium_Italic,
+    Montserrat_600SemiBold_Italic,
+    Montserrat_700Bold_Italic,
+    Montserrat_800ExtraBold_Italic,
+    Montserrat_900Black_Italic,
+  });
+
   React.useEffect(() => {
-    if (loaded || error) {
+    if (loaded || error || googleFontsLoaded || googleFontsError) {
       if (error) {
         console.log("Error loading fonts:", error);
       }
+
+      if (googleFontsError) {
+        console.log("Error loading Google Fonts:", googleFontsError);
+      }
+
       SplashScreen.hideAsync();
     }
-  }, [loaded, error]);
+  }, [loaded, error, googleFontsError, googleFontsLoaded]);
 
   if (!loaded && !error) {
     return null;
@@ -29,10 +79,8 @@ export default function RootLayout() {
 
   return (
     <GluestackUIProvider mode="system">
-      <AuthProvider>
-        <Slot />
-      </AuthProvider>
-      <StatusBar style="light" />
+      <Slot />
+      <StatusBar style="auto" />
     </GluestackUIProvider>
   );
 }

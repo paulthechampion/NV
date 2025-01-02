@@ -1,16 +1,28 @@
-import React from "react";
-import { Redirect, Stack } from "expo-router";
-import { useAuth } from "@/etc/contexts/AuthContext";
+import React, { useEffect } from "react";
 import { ImageBackground, SafeAreaView, StyleSheet, Text } from "react-native";
+import { Redirect, Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+
+import { useAuthStore } from "@/etc/stores/auth";
 
 export default function AuthLayout() {
-  const { isLoading, session } = useAuth();
+  const { hasHydrated, hasCompletedSessionCheck, checkSession, session } =
+    useAuthStore();
+
+  useEffect(() => {
+    /**
+     * Check for session when storage has hydrated
+     */
+    if (hasHydrated) {
+      checkSession();
+    }
+  }, [hasHydrated]);
 
   /**
-   * While waiting for the session to be loaded,
-   * only show a loading screen.
+   * While waiting for the store to hydrate show
+   * the loading screen.
    */
-  if (isLoading) {
+  if (!hasHydrated || !hasCompletedSessionCheck) {
     return (
       <SafeAreaView className="flex-1 bg-black items-center justify-center">
         <ImageBackground
@@ -27,6 +39,7 @@ export default function AuthLayout() {
         >
           NV
         </Text>
+        <StatusBar style="light" />
       </SafeAreaView>
     );
   }
