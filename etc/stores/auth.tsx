@@ -12,7 +12,7 @@ interface AuthStates {
 }
 
 interface AuthActions {
-  signIn: (user: { email: string; password: string }, cb: () => void) => void;
+  signIn: (user: { email: string; password: string }) => Promise<void>;
   signOut: () => void;
   checkSession: () => void;
   clearSession: () => void;
@@ -42,9 +42,8 @@ export const useAuthStore = create<AuthStore>()(
       clearSession: () => {
         set({ session: null });
       },
-      signIn: (user, cb) => {
+      signIn: async (user) => {
         set({ session: user.email });
-        cb();
       },
       signOut: () => {
         set({ session: null });

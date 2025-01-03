@@ -22,16 +22,12 @@ export default function SignIn() {
 
   const onPressLogin = () => {
     // if (input?.email && input?.password) {
-    signIn(
-      {
-        email: input?.email || "test@nv.com",
-        password: input?.password || "texttext",
-      },
-      () => {
-        router.replace("/");
-      }
-    );
-    // }
+    signIn({
+      email: input?.email || "test@nv.com",
+      password: input?.password || "texttext",
+    }).then(() => {
+      router.replace("/(app)");
+    });
   };
 
   const onPressPasswordToggle = () => {

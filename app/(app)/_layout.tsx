@@ -6,8 +6,17 @@ import { StatusBar } from "expo-status-bar";
 import { useAuthStore } from "@/etc/stores/auth";
 
 export default function AuthLayout() {
-  const { hasHydrated, hasCompletedSessionCheck, checkSession, session } =
-    useAuthStore();
+  const {
+    hasHydrated,
+    hasCompletedSessionCheck,
+    checkSession,
+    session,
+    signOut,
+  } = useAuthStore();
+
+  useEffect(() => {
+    // signOut();
+  }, []);
 
   useEffect(() => {
     /**
@@ -26,23 +35,14 @@ export default function AuthLayout() {
    * While waiting for the store to hydrate show
    * the loading screen.
    */
-  if (!hasHydrated || !hasCompletedSessionCheck) {
+  if (!hasHydrated) {
     return (
       <SafeAreaView className="flex-1 bg-black items-center justify-center">
         <ImageBackground
           style={StyleSheet.absoluteFillObject}
           source={require("@/assets/images/splash.png")}
         />
-        <Text
-          className="text-white"
-          style={{
-            fontFamily: "Kenia-Regular",
-            fontSize: 100,
-            color: "#E0C369",
-          }}
-        >
-          NV
-        </Text>
+        <Text className="text-gold font-kenia font-[100]">NV</Text>
         <StatusBar style="light" />
       </SafeAreaView>
     );
