@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 import { HStack } from "./ui/hstack";
 import { Image } from "./ui/image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { router } from "expo-router";
 
 export const CustomTab = () => {
   const insets = useSafeAreaInsets();
@@ -16,7 +17,10 @@ export const CustomTab = () => {
       <View>
         <View className="bg-black absolute w-full h-full opacity-80 rounded-full" />
         <HStack className="w-full items-center">
-          <Pressable className="p-4 items-center">
+          <Pressable
+            className="p-4 items-center"
+            onPress={() => router.navigate("/")}
+          >
             <Image
               source={require("@/assets/images/home-tab-icon.png")}
               className="w-[40] h-[40]"
@@ -24,7 +28,10 @@ export const CustomTab = () => {
             />
           </Pressable>
 
-          <Pressable className="p-4 items-center">
+          <Pressable
+            className="p-4 items-center"
+            onPress={() => router.navigate("/search")}
+          >
             <Image
               source={require("@/assets/images/search-tab-icon.png")}
               className="w-[40] h-[40]"

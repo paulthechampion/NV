@@ -1,9 +1,17 @@
-import React, { useCallback, useRef } from "react";
-import { Dimensions, FlatList, useWindowDimensions, View } from "react-native";
+import React, { useCallback, useEffect, useRef } from "react";
+import {
+  Dimensions,
+  FlatList,
+  ListRenderItemInfo,
+  useWindowDimensions,
+  View,
+  ViewToken,
+} from "react-native";
 
 import { CustomTab } from "@/components/CustomTab";
-import { Video } from "@/components/Video";
+import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
+import { router, useNavigation } from "expo-router";
 
 const assetId1 = require("@/assets/videos/1.mp4");
 const assetId2 = require("@/assets/videos/2.mp4");
@@ -12,8 +20,14 @@ const assetId4 = require("@/assets/videos/4.mp4");
 const assetId5 = require("@/assets/videos/5.mp4");
 
 export default function HomeTab() {
+  const isScreenActive = useRef(true);
+  const navigation = useNavigation();
+
   const { height } = useWindowDimensions();
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 });
+
+  const videoRefs = useRef<VideoHandler[]>([]);
+  const activeIndex = useRef(0);
 
   const list: VideoSource[] = [
     {
@@ -53,9 +67,67 @@ export default function HomeTab() {
     },
   ];
 
-  const renderItem = useCallback(({ item }: { item: VideoSource }) => {
-    return <Video videoSource={item} />;
-  }, []);
+  const renderItem = useCallback(
+    (itemProps: ListRenderItemInfo<VideoSource>) => {
+      return (
+        <Video
+          ref={(ref) => {
+            if (ref) {
+              videoRefs.current[itemProps.index] = ref;
+            }
+          }}
+          videoSource={itemProps.item}
+        />
+      );
+    },
+    []
+  );
+
+  const playCurrentVideo = () => {
+    videoRefs.current[activeIndex.current]?.play();
+  };
+
+  const pauseCurrentVideo = () => {
+    videoRefs.current[activeIndex.current]?.pause();
+  };
+
+  useEffect(() => {});
+
+  const onViewCallBack = React.useCallback(
+    (info: { viewableItems: Array<ViewToken>; changed: Array<ViewToken> }) => {
+      info.changed.forEach((item) => {
+        if (item.index !== null) {
+          if (item.isViewable) {
+            videoRefs.current[item.index]?.play();
+            activeIndex.current = item.index;
+          } else {
+            videoRefs.current[item.index]?.pause();
+          }
+        }
+      });
+
+      // if (activeIndex.current === dataLength.current - 3) {
+      //   setCanFetchMore(true);
+      // }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const unsubscribeFocus = navigation.addListener("focus", () => {
+      isScreenActive.current = true;
+      playCurrentVideo();
+    });
+    const unsubscribeBlur = navigation.addListener("blur", () => {
+      isScreenActive.current = false;
+      pauseCurrentVideo();
+    });
+
+    return () => {
+      unsubscribeFocus();
+      unsubscribeBlur();
+    };
+  }, [navigation]);
 
   return (
     <View className="flex-1 w-full h-full bg-black">
@@ -76,7 +148,7 @@ export default function HomeTab() {
         updateCellsBatchingPeriod={50}
         viewabilityConfig={viewabilityConfig.current}
         windowSize={2}
-        // onViewableItemsChanged={onViewCallBack}
+        onViewableItemsChanged={onViewCallBack}
       />
       <CustomTab />
     </View>

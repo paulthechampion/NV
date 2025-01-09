@@ -1,27 +1,38 @@
 import { useVideoPlayer, VideoSource, VideoView } from "expo-video";
-import React from "react";
+import React, { forwardRef, useEffect, useImperativeHandle } from "react";
 import { useWindowDimensions, View } from "react-native";
+
+export interface VideoHandler {
+  pause: () => void;
+  play: () => void;
+}
 
 interface VideoProps {
   videoSource: VideoSource;
 }
 
-export const Video: React.FC<VideoProps> = ({ videoSource }) => {
-  const { width, height } = useWindowDimensions();
+export const Video = forwardRef<VideoHandler, VideoProps>(
+  ({ videoSource }, ref) => {
+    const { width, height } = useWindowDimensions();
 
-  const player = useVideoPlayer(videoSource, (player) => {
-    player.loop = true;
-    player.play();
-  });
+    const player = useVideoPlayer(videoSource, (player) => {
+      player.loop = true;
+    });
 
-  return (
-    <View style={{ width, height }}>
-      <VideoView
-        style={{ width, height, backgroundColor: "green" }}
-        player={player}
-        nativeControls={false}
-        contentFit="cover"
-      />
-    </View>
-  );
-};
+    useImperativeHandle(ref, () => ({
+      pause: () => player.pause(),
+      play: () => player.play(),
+    }));
+
+    return (
+      <View style={{ width, height }}>
+        <VideoView
+          style={{ width, height, backgroundColor: "green" }}
+          player={player}
+          nativeControls={false}
+          contentFit="cover"
+        />
+      </View>
+    );
+  }
+);
