@@ -1,4 +1,5 @@
 const Colors = {
+  white: "#FFFFFF",
   gold: "#E0C369",
 };
 

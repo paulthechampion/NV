@@ -4,6 +4,9 @@ import { HStack } from "./ui/hstack";
 import { Image } from "./ui/image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
+import { HomeTabIcon, SearchTabIcon } from "./ui/custom";
+import { Colors } from "@/etc/theme/colors";
+import AddTabIcon from "./ui/custom/icons/AddTabIcon";
 
 const CustomTab = ({ path }: { path: string }) => {
   const insets = useSafeAreaInsets();
@@ -17,6 +20,9 @@ const CustomTab = ({ path }: { path: string }) => {
         break;
       case "search":
         router.navigate("/search");
+        break;
+      case "add-new":
+        router.navigate("/add-new");
         break;
       default:
         break;
@@ -37,10 +43,8 @@ const CustomTab = ({ path }: { path: string }) => {
             className="p-4 items-center"
             onPress={() => handlePress("home")}
           >
-            <Image
-              source={require("@/assets/images/home-tab-icon.png")}
-              className="w-[40] h-[40]"
-              resizeMode="contain"
+            <HomeTabIcon
+              fillColor={path === "home" ? Colors.gold : Colors.white}
             />
           </Pressable>
 
@@ -48,18 +52,17 @@ const CustomTab = ({ path }: { path: string }) => {
             className="p-4 items-center"
             onPress={() => handlePress("search")}
           >
-            <Image
-              source={require("@/assets/images/search-tab-icon.png")}
-              className="w-[40] h-[40]"
-              resizeMode="contain"
+            <SearchTabIcon
+              fillColor={path === "search" ? Colors.gold : Colors.white}
             />
           </Pressable>
 
-          <Pressable className="p-4 items-center">
-            <Image
-              source={require("@/assets/images/add-tab-icon.png")}
-              className="w-[40] h-[40]"
-              resizeMode="contain"
+          <Pressable
+            className="p-4 items-center"
+            onPress={() => handlePress("add-new")}
+          >
+            <AddTabIcon
+              fillColor={path === "add-new" ? Colors.gold : Colors.white}
             />
           </Pressable>
 
