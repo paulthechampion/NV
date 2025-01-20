@@ -8,6 +8,8 @@ import { HomeTabIcon, SearchTabIcon } from "./ui/custom";
 import { Colors } from "@/etc/theme/colors";
 import AddTabIcon from "./ui/custom/icons/AddTabIcon";
 
+export const CUSTOM_TAB_HEIGHT = 72;
+
 const CustomTab = ({ path }: { path: string }) => {
   const insets = useSafeAreaInsets();
 
@@ -31,14 +33,14 @@ const CustomTab = ({ path }: { path: string }) => {
 
   return (
     <View
-      className="px-6 py-4 absolute left-0 right-0 h-76 w-full"
+      className="px-6 py-4 absolute left-0 right-0 w-full"
       style={{
         bottom: insets.bottom + 10,
       }}
     >
-      <View>
+      <View style={{ height: CUSTOM_TAB_HEIGHT }}>
         <View className="bg-black absolute w-full h-full opacity-80 rounded-full" />
-        <HStack className="w-full items-center">
+        <HStack className="w-full items-center justify-around">
           <Pressable
             className="p-4 items-center"
             onPress={() => handlePress("home")}

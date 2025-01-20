@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import {
-  Dimensions,
   FlatList,
   ListRenderItemInfo,
   useWindowDimensions,
@@ -10,7 +9,7 @@ import {
 
 import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
-import { router, useNavigation } from "expo-router";
+import { useNavigation } from "expo-router";
 import { CustomTab } from "@/components";
 
 const assetId1 = require("@/assets/videos/1.mp4");
@@ -145,7 +144,6 @@ export default function HomeTab() {
         }}
         initialNumToRender={2}
         maxToRenderPerBatch={2}
-        showsVerticalScrollIndicator={true}
         snapToAlignment={"center"}
         snapToInterval={height}
         updateCellsBatchingPeriod={50}
