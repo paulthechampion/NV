@@ -7,10 +7,17 @@ import { VStack } from "@/components/ui/vstack";
 import { useAuthStore } from "@/etc/stores/auth";
 import { Ionicons } from "@expo/vector-icons";
 import { Link, router } from "expo-router";
-import React, { useState } from "react";
-import { SafeAreaView, ScrollView, Text, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import React, { useEffect, useState } from "react";
+import {
+  SafeAreaView,
+  ScrollView,
+  Text,
+  useColorScheme,
+  View,
+} from "react-native";
 
-export default function SignIn() {
+const SignIn = () => {
   const { signIn } = useAuthStore();
 
   const [input, setInput] = useState<{
@@ -131,4 +138,6 @@ export default function SignIn() {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
+
+export default SignIn;

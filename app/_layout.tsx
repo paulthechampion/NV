@@ -1,5 +1,5 @@
 import "@/global.css";
-import React from "react";
+import React, { useState } from "react";
 import { useFonts } from "expo-font";
 import {
   useFonts as useGoogleFonts,
@@ -31,6 +31,8 @@ import { AuthProvider } from "@/etc/stores/auth";
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [colorMode, setColorMode] = useState<"light" | "dark">("light");
+
   const [loaded, error] = useFonts({
     "Kenia-Regular": require("@/assets/fonts/Kenia-Regular.ttf"),
   });
@@ -78,7 +80,7 @@ export default function RootLayout() {
   }
 
   return (
-    <GluestackUIProvider mode="system">
+    <GluestackUIProvider mode={colorMode}>
       <Slot />
       <StatusBar style="auto" />
     </GluestackUIProvider>
