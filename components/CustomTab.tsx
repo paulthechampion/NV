@@ -5,8 +5,24 @@ import { Image } from "./ui/image";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 
-export const CustomTab = () => {
+const CustomTab = ({ path }: { path: string }) => {
   const insets = useSafeAreaInsets();
+
+  const handlePress = (route: string) => {
+    if (path === route) return;
+
+    switch (route) {
+      case "home":
+        router.navigate("/");
+        break;
+      case "search":
+        router.navigate("/search");
+        break;
+      default:
+        break;
+    }
+  };
+
   return (
     <View
       className="px-6 py-4 absolute left-0 right-0 h-76 w-full"
@@ -19,7 +35,7 @@ export const CustomTab = () => {
         <HStack className="w-full items-center">
           <Pressable
             className="p-4 items-center"
-            onPress={() => router.navigate("/")}
+            onPress={() => handlePress("home")}
           >
             <Image
               source={require("@/assets/images/home-tab-icon.png")}
@@ -30,7 +46,7 @@ export const CustomTab = () => {
 
           <Pressable
             className="p-4 items-center"
-            onPress={() => router.navigate("/search")}
+            onPress={() => handlePress("search")}
           >
             <Image
               source={require("@/assets/images/search-tab-icon.png")}
@@ -67,3 +83,5 @@ export const CustomTab = () => {
     </View>
   );
 };
+
+export default CustomTab;

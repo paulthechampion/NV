@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   Dimensions,
   FlatList,
@@ -8,10 +8,10 @@ import {
   ViewToken,
 } from "react-native";
 
-import { CustomTab } from "@/components/CustomTab";
 import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
 import { router, useNavigation } from "expo-router";
+import { CustomTab } from "@/components";
 
 const assetId1 = require("@/assets/videos/1.mp4");
 const assetId2 = require("@/assets/videos/2.mp4");
@@ -29,43 +29,46 @@ export default function HomeTab() {
   const videoRefs = useRef<VideoHandler[]>([]);
   const activeIndex = useRef(0);
 
-  const list: VideoSource[] = [
-    {
-      assetId: assetId1,
-      metadata: {
-        title: "Video 1",
-        artist: "Artist 1",
+  const list: VideoSource[] = useMemo(
+    () => [
+      {
+        assetId: assetId1,
+        metadata: {
+          title: "Video 1",
+          artist: "Artist 1",
+        },
       },
-    },
-    {
-      assetId: assetId2,
-      metadata: {
-        title: "Video 2",
-        artist: "Artist 2",
+      {
+        assetId: assetId2,
+        metadata: {
+          title: "Video 2",
+          artist: "Artist 2",
+        },
       },
-    },
-    {
-      assetId: assetId3,
-      metadata: {
-        title: "Video 3",
-        artist: "Artist 3",
+      {
+        assetId: assetId3,
+        metadata: {
+          title: "Video 3",
+          artist: "Artist 3",
+        },
       },
-    },
-    {
-      assetId: assetId4,
-      metadata: {
-        title: "Video 4",
-        artist: "Artist 4",
+      {
+        assetId: assetId4,
+        metadata: {
+          title: "Video 4",
+          artist: "Artist 4",
+        },
       },
-    },
-    {
-      assetId: assetId5,
-      metadata: {
-        title: "Video 5",
-        artist: "Artist 5",
+      {
+        assetId: assetId5,
+        metadata: {
+          title: "Video 5",
+          artist: "Artist 5",
+        },
       },
-    },
-  ];
+    ],
+    []
+  );
 
   const renderItem = useCallback(
     (itemProps: ListRenderItemInfo<VideoSource>) => {
@@ -150,7 +153,7 @@ export default function HomeTab() {
         windowSize={2}
         onViewableItemsChanged={onViewCallBack}
       />
-      <CustomTab />
+      <CustomTab path="home" />
     </View>
   );
 }

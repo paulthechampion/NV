@@ -1,5 +1,5 @@
-import { SearchBar } from "@/components";
-import { CustomTab } from "@/components/CustomTab";
+import { CustomTab, SearchBar } from "@/components";
+
 import { Box } from "@/components/ui/box";
 import { VStack } from "@/components/ui/vstack";
 
@@ -14,7 +14,7 @@ export default function Search() {
           <SearchBar />
         </VStack>
       </Box>
-      <CustomTab />
+      <CustomTab path="search" />
     </SafeAreaView>
   );
 }
