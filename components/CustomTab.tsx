@@ -35,7 +35,7 @@ const CustomTab = ({ path }: { path: string }) => {
     <View
       className="px-6 py-4 absolute left-0 right-0 w-full"
       style={{
-        bottom: insets.bottom + 10,
+        bottom: insets.bottom,
       }}
     >
       <View style={{ height: CUSTOM_TAB_HEIGHT }}>

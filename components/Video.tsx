@@ -6,6 +6,10 @@ import CommentsIcon from "./ui/custom/icons/CommnetsIcon";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CUSTOM_TAB_HEIGHT } from "./CustomTab";
 import HeartIcon from "./ui/custom/icons/HeartIcon";
+import { AntDesign } from "@expo/vector-icons";
+import { Image } from "./ui/image";
+import { HStack } from "./ui/hstack";
+import Header from "./ui/custom/Header/Header";
 
 export interface VideoHandler {
   pause: () => void;
@@ -38,15 +42,8 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
       return <Text className="text-white text-md font-roboto mt-2">1.4k</Text>;
     };
 
-    return (
-      <View style={{ width, height }}>
-        <VideoView
-          style={{ width, height, backgroundColor: "green" }}
-          player={player}
-          nativeControls={false}
-          contentFit="cover"
-        />
-
+    const renderUserActions = () => {
+      return (
         <VStack
           className="absolute right-8 bottom-0 h-[240]"
           style={{
@@ -74,6 +71,41 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
             </View>
           </Pressable>
         </VStack>
+      );
+    };
+
+    const renderVideoMeta = () => {
+      return (
+        <HStack
+          className="absolute left-6 items-center justify-center"
+          style={{ bottom: insets.bottom + 40 + CUSTOM_TAB_HEIGHT }}
+          space="lg"
+        >
+          <View className="rounded-full w-[48] h-[48]">
+            <Image
+              source={{ uri: "https://picsum.photos/48" }}
+              className="w-[48] h-[48] rounded-full"
+            />
+          </View>
+          <Text className="text-white font-bold text-2xl">Festus SZN ICE</Text>
+        </HStack>
+      );
+    };
+
+    return (
+      <View style={{ width, height }}>
+        <Header />
+
+        <VideoView
+          style={{ width, height, backgroundColor: "green" }}
+          player={player}
+          nativeControls={false}
+          contentFit="cover"
+        />
+
+        {renderUserActions()}
+
+        {renderVideoMeta()}
       </View>
     );
   }
