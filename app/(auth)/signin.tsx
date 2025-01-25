@@ -6,7 +6,7 @@ import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
 import { useAuthStore } from "@/etc/store/authStore";
 import { Link, useRouter } from "expo-router";
-import { Formik } from "formik";
+import { ErrorMessage, Formik } from "formik";
 import React, { Fragment, useState } from "react";
 import { SafeAreaView, ScrollView, Text, View } from "react-native";
 
@@ -18,8 +18,25 @@ type LoginInput = {
 };
 
 const LoginSchema = Yup.object().shape({
-  email: Yup.string().email().required(),
-  password: Yup.string().required(),
+  email: Yup.string()
+    .email("Email is invalid")
+    .required("Email is required")
+    .test({
+      name: "email",
+      message: "Email is invalid",
+      test: (value) => {
+        return /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(value);
+      },
+    }),
+  password: Yup.string()
+    .required("Password is required")
+    .test({
+      name: "password",
+      message: "Password is invalid",
+      test: (value) => {
+        return value.length >= 6;
+      },
+    }),
 });
 
 const SignIn = () => {
@@ -71,31 +88,50 @@ const SignIn = () => {
             >
               {(form) => (
                 <Fragment>
-                  <Input className="h-[60] rounded">
-                    <InputField
-                      autoCapitalize="none"
-                      className="font-montserrat-light text-xs"
-                      keyboardType="email-address"
-                      placeholder="Email"
-                      onBlur={form.handleBlur("email")}
-                      onChangeText={form.handleChange("email")}
-                      value={form.values.email}
+                  <VStack space="xs">
+                    <Input className="h-[60] rounded">
+                      <InputField
+                        autoCapitalize="none"
+                        className="font-montserrat-light text-xs"
+                        keyboardType="email-address"
+                        placeholder="Email"
+                        onBlur={form.handleBlur("email")}
+                        onChangeText={form.handleChange("email")}
+                        value={form.values.email}
+                      />
+                    </Input>
+                    <ErrorMessage
+                      name="email"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
                     />
-                  </Input>
+                  </VStack>
 
-                  <Input className="h-[60] rounded-lg">
-                    <InputField
-                      className="font-montserrat-light text-xs"
-                      placeholder="Password"
-                      type={showPassword ? "text" : "password"}
-                      onBlur={form.handleBlur("password")}
-                      onChangeText={form.handleChange("password")}
-                      value={form.values.password}
+                  <VStack space="xs">
+                    <Input className="h-[60] rounded-lg">
+                      <InputField
+                        className="font-montserrat-light text-xs"
+                        placeholder="Password"
+                        type={showPassword ? "text" : "password"}
+                        onBlur={form.handleBlur("password")}
+                        onChangeText={form.handleChange("password")}
+                        value={form.values.password}
+                      />
+                      <InputSlot
+                        className="pr-3"
+                        onPress={onPressPasswordToggle}
+                      >
+                        <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
+                      </InputSlot>
+                    </Input>
+                    <ErrorMessage
+                      name="password"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
                     />
-                    <InputSlot className="pr-3" onPress={onPressPasswordToggle}>
-                      <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
-                    </InputSlot>
-                  </Input>
+                  </VStack>
 
                   <Button
                     size="xl"

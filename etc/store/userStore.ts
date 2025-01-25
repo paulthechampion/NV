@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { supabase } from "../services/supabase";
 import { Tables } from "../types/database.types";
 import { mapUser } from "../utils/mapUsers";
+import { QueryData } from "@supabase/supabase-js";
+import { useAuthStore } from "./authStore";
 
 type SignUpInput = {
   fullName: string;
@@ -35,7 +37,7 @@ export const userStore = create<UserState>()((set) => ({
 
       if (!user) throw new Error("Sign up failed. Please contact developer.");
 
-      const { data: updatedUser, error: updateError } = await supabase
+      const { data: insertedUser, error: insertError } = await supabase
         .from("users")
         .insert({
           user_id: session?.user.id,
@@ -43,9 +45,18 @@ export const userStore = create<UserState>()((set) => ({
           name: input.fullName,
           contact_number: "",
           tags: [],
-        });
+        })
+        .select();
 
-      if (updateError) throw updateError;
+      if (insertError) throw insertError;
+      if (insertedUser && insertedUser.length === 0)
+        throw new Error("User not created found");
+
+      set({ user: mapUser(insertedUser[0]) });
+
+      if (session) {
+        useAuthStore.getState().setSession(session);
+      }
     } catch (error) {
       console.error(error);
     } finally {

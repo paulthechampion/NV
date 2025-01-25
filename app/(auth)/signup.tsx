@@ -1,10 +1,10 @@
-import { Button, ButtonText } from "@/components/ui/button";
+import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
 import { HStack } from "@/components/ui/hstack";
 import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
-import { Link } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import React, { Fragment } from "react";
 import { SafeAreaView, ScrollView, Text, View } from "react-native";
 import { Formik, ErrorMessage } from "formik";
@@ -46,13 +46,23 @@ const SignupSchema = Yup.object().shape({
         return false;
       },
     }),
-  password: Yup.string().required("Required"),
+  password: Yup.string()
+    .required("Required")
+    .test({
+      name: "password",
+      message: "Password is invalid",
+      test: (value) => {
+        return value.length >= 6;
+      },
+    }),
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password")], "Passwords must match")
     .required("Required"),
 });
 
 export default function SignUp() {
+  const router = useRouter();
+
   const { isLoading, createAccount: register } = userStore();
 
   const [showPassword, setShowPassword] = React.useState(false);
@@ -66,6 +76,7 @@ export default function SignUp() {
 
   const onSubmit = async (values: SignUpInput) => {
     await register(values);
+    router.replace("/");
   };
 
   const onPressPasswordToggle = () => {
@@ -190,12 +201,17 @@ export default function SignUp() {
 
                   <Button
                     size="xl"
-                    className="h-[60] rounded-lg"
+                    className="h-[60] rounded-lg disabled:opacity-50"
                     onPress={() => form.handleSubmit()}
+                    disabled={!form.isValid || isLoading}
                   >
-                    <ButtonText className="text-xs color-gold">
-                      Sign up
-                    </ButtonText>
+                    {isLoading ? (
+                      <ButtonSpinner size="small" />
+                    ) : (
+                      <ButtonText className="text-xs color-gold">
+                        Sign up
+                      </ButtonText>
+                    )}
                   </Button>
 
                   <Text className="text-center font-montserrat-medium text-xs">
