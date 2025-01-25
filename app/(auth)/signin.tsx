@@ -1,40 +1,44 @@
-import { Button, ButtonText } from "@/components/ui/button";
+import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
 import { HStack } from "@/components/ui/hstack";
 import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
 import { useAuthStore } from "@/etc/store/authStore";
-import { Ionicons } from "@expo/vector-icons";
-import { Link, router } from "expo-router";
-import { StatusBar } from "expo-status-bar";
-import React, { useEffect, useState } from "react";
-import {
-  SafeAreaView,
-  ScrollView,
-  Text,
-  useColorScheme,
-  View,
-} from "react-native";
+import { Link, useRouter } from "expo-router";
+import { Formik } from "formik";
+import React, { Fragment, useState } from "react";
+import { SafeAreaView, ScrollView, Text, View } from "react-native";
+
+import * as Yup from "yup";
+
+type LoginInput = {
+  email: string;
+  password: string;
+};
+
+const LoginSchema = Yup.object().shape({
+  email: Yup.string().email().required(),
+  password: Yup.string().required(),
+});
 
 const SignIn = () => {
-  const { signIn } = useAuthStore();
-
-  const [input, setInput] = useState<{
-    email: string;
-    password: string;
-  } | null>(null);
+  const router = useRouter();
+  const { isLoading, signIn } = useAuthStore();
 
   const [showPassword, setShowPassword] = useState(false);
 
-  const onPressLogin = () => {
-    // if (input?.email && input?.password) {
-    signIn({
-      email: input?.email || "test@nv.com",
-      password: input?.password || "texttext",
-    }).then(() => {
-      router.replace("/(app)");
+  const initialValues: LoginInput = {
+    email: "",
+    password: "",
+  };
+
+  const onSubmit = async (values: LoginInput) => {
+    await signIn({
+      email: values.email,
+      password: values.password,
     });
+    router.replace("/");
   };
 
   const onPressPasswordToggle = () => {
@@ -60,34 +64,56 @@ const SignIn = () => {
           </Text>
           <View className="w-full h-[49]" />
           <VStack space="lg">
-            <Input className="h-[60] rounded">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Email"
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            </Input>
-
-            <Input className="h-[60] rounded-lg">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Password"
-                type={showPassword ? "text" : "password"}
-              />
-              <InputSlot className="pr-3" onPress={onPressPasswordToggle}>
-                <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
-              </InputSlot>
-            </Input>
-
-            <Button
-              size="xl"
-              className="h-[60] rounded-lg"
-              onPress={onPressLogin}
+            <Formik
+              initialValues={initialValues}
+              validationSchema={LoginSchema}
+              onSubmit={onSubmit}
             >
-              <ButtonText className="text-xs color-gold">Log in</ButtonText>
-            </Button>
+              {(form) => (
+                <Fragment>
+                  <Input className="h-[60] rounded">
+                    <InputField
+                      autoCapitalize="none"
+                      className="font-montserrat-light text-xs"
+                      keyboardType="email-address"
+                      placeholder="Email"
+                      onBlur={form.handleBlur("email")}
+                      onChangeText={form.handleChange("email")}
+                      value={form.values.email}
+                    />
+                  </Input>
 
+                  <Input className="h-[60] rounded-lg">
+                    <InputField
+                      className="font-montserrat-light text-xs"
+                      placeholder="Password"
+                      type={showPassword ? "text" : "password"}
+                      onBlur={form.handleBlur("password")}
+                      onChangeText={form.handleChange("password")}
+                      value={form.values.password}
+                    />
+                    <InputSlot className="pr-3" onPress={onPressPasswordToggle}>
+                      <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
+                    </InputSlot>
+                  </Input>
+
+                  <Button
+                    size="xl"
+                    className="h-[60] rounded-lg"
+                    onPress={() => form.handleSubmit()}
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <ButtonSpinner size="small" className="color-gold" />
+                    ) : (
+                      <ButtonText className="text-xs color-gold">
+                        Log in
+                      </ButtonText>
+                    )}
+                  </Button>
+                </Fragment>
+              )}
+            </Formik>
             <Text className="text-center font-montserrat-medium text-xs">
               or
             </Text>

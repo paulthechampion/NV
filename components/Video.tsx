@@ -83,6 +83,7 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
         >
           <View className="rounded-full w-[48] h-[48]">
             <Image
+              alt="Profile Picture"
               source={{ uri: "https://picsum.photos/48" }}
               className="w-[48] h-[48] rounded-full"
             />

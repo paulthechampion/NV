@@ -22,6 +22,7 @@ const Header = () => {
       <HStack className="flex-1 items-center justify-between">
         <Pressable onPress={handleOnPress}>
           <Image
+            alt="Profile Picture"
             className="rounded-full bg-white"
             size="md"
             source="https://picsum.photos/200"

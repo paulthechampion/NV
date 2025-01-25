@@ -35,7 +35,10 @@ export const useAuthStore = create<AuthState>()(
         set({ isLoading: true });
 
         try {
-          const { error } = await supabase.auth.signInWithPassword({
+          const {
+            data: { session },
+            error,
+          } = await supabase.auth.signInWithPassword({
             email: user.email,
             password: user.password,
           });
@@ -43,6 +46,8 @@ export const useAuthStore = create<AuthState>()(
           if (error) {
             throw error.message;
           }
+
+          set({ session });
         } catch (error) {
           console.log("Error signing in", error);
         } finally {

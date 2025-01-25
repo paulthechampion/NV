@@ -7,30 +7,13 @@ import { useAuthStore } from "@/etc/store/authStore";
 import { supabase } from "@/etc/services/supabase";
 
 export default function AuthLayout() {
-  const { hasHydrated, session, setSession, clearSession } = useAuthStore();
+  const { hasHydrated, session, clearSession } = useAuthStore();
 
   useEffect(() => {
     /**
-     * Get the existing session from supabase
-     */
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) return;
-
-      /**
-       * Set the session if it's not null
-       */
-      setSession(session);
-    });
-
-    /**
      * Here we listen for auth state changes from supabase.
-     * This is where the auth flow magic happens!
      */
-    const { data } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN") {
-        if (!session) return;
-        setSession(session);
-      }
+    const { data } = supabase.auth.onAuthStateChange((event, _session) => {
       if (event === "SIGNED_OUT") {
         /**
          * Here you can add other cleanup logic or calls to functions / APIs

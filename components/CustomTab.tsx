@@ -70,6 +70,7 @@ const CustomTab = ({ path }: { path: string }) => {
 
           <Pressable className="p-4 items-center">
             <Image
+              alt="Notification"
               source={require("@/assets/images/notification-tab-icon.png")}
               className="w-[40] h-[40]"
               resizeMode="contain"
@@ -78,6 +79,7 @@ const CustomTab = ({ path }: { path: string }) => {
 
           <Pressable className="p-4 items-center">
             <Image
+              alt="Message"
               source={require("@/assets/images/message-tab-icon.png")}
               className="w-[40] h-[40]"
               resizeMode="contain"
