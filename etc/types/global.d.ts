@@ -4,12 +4,12 @@ type BooleanOrNull = boolean | null;
 
 interface User {
   id: number;
-  userId: string;
+  userId: string | null;
   email: string;
   contactNumber: string | null;
   name: string;
   tags: string[];
-  createdAt: string;
-  updatedAt: string;
-  lastLoginAt: string;
+  createdAt: string | null;
+  updatedAt: string | null;
+  lastLoginAt: string | null;
 }

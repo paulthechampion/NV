@@ -26,7 +26,6 @@ import { Slot, SplashScreen } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
-import { AuthProvider } from "@/etc/stores/authStore";
 
 SplashScreen.preventAutoHideAsync();
 

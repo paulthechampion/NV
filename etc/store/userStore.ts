@@ -1,6 +1,7 @@
 import { create } from "zustand";
-import { User } from "../types/user";
 import { supabase } from "../services/supabase";
+import { Tables } from "../types/database.types";
+import { mapUser } from "../utils/mapUsers";
 
 type SignUpInput = {
   fullName: string;
@@ -22,28 +23,33 @@ export const userStore = create<UserState>()((set) => ({
     try {
       set({ isLoading: true });
 
-      const { data, error } = await supabase.auth.signUp({
+      const {
+        data: { user, session },
+        error,
+      } = await supabase.auth.signUp({
         email: input.email,
         password: input.password,
       });
 
       if (error) throw error;
-      if (!data) throw new Error("Sign up failed. Please contact developer.");
 
-      await supabase.from("users").upsert({
-        user_id: data.user?.id,
-        name: input.fullName,
-      });
+      if (!user) throw new Error("Sign up failed. Please contact developer.");
 
-      set({
-        user: {
-          fullName: input.fullName,
+      const { data: updatedUser, error: updateError } = await supabase
+        .from("users")
+        .insert({
+          user_id: session?.user.id,
           email: input.email,
-        },
-        isLoading: false,
-      });
+          name: input.fullName,
+          contact_number: "",
+          tags: [],
+        });
+
+      if (updateError) throw updateError;
+
+      console.log("updatedUser", updatedUser);
     } catch (error) {
-      console.log(typeof error);
+      console.error(error);
     } finally {
       set({ isLoading: false });
     }

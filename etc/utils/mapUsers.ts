@@ -1,11 +1,11 @@
-import { Database } from "../types/database.types";
+import camelcaseKeys from "camelcase-keys";
+import { Tables } from "../types/database.types";
 
-function mapUser(user: Database["User"]): Partial<User> {
+function mapUser(user: Tables<"users">): Partial<User> {
+  const data = camelcaseKeys(user, { deep: true });
   return {
-    name: user.name,
-    email: user.email,
-    contactNumber: user.contact_number,
-    tags: user.tags,
+    ...data,
+    tags: data.tags ?? [],
   };
 }
 

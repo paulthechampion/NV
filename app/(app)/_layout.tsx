@@ -3,7 +3,7 @@ import { ImageBackground, SafeAreaView, StyleSheet, Text } from "react-native";
 import { Redirect, Slot, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
-import { useAuthStore } from "@/etc/stores/authStore";
+import { useAuthStore } from "@/etc/store/authStore";
 
 export default function AuthLayout() {
   const {

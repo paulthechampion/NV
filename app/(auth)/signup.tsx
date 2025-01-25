@@ -10,6 +10,7 @@ import { SafeAreaView, ScrollView, Text, View } from "react-native";
 import { Formik, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { supabase } from "@/etc/services/supabase";
+import { userStore } from "@/etc/store/userStore";
 
 type SignUpInput = {
   fullName: string;
@@ -27,7 +28,7 @@ const SignupSchema = Yup.object().shape({
       name: "Valid",
       message: "Invalid email",
       test: (value) => {
-        return /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(value);
+        return /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(value);
       },
     })
     .test({
@@ -39,7 +40,6 @@ const SignupSchema = Yup.object().shape({
           .select("email")
           .eq("email", value)
           .single();
-
         console.log("data", data);
 
         if (!data) return true;
@@ -54,6 +54,8 @@ const SignupSchema = Yup.object().shape({
 });
 
 export default function SignUp() {
+  const { isLoading, createAccount: register } = userStore();
+
   const [showPassword, setShowPassword] = React.useState(false);
 
   const initialValues: SignUpInput = {
@@ -63,8 +65,8 @@ export default function SignUp() {
     confirmPassword: "",
   };
 
-  const onSubmit = (values: SignUpInput) => {
-    console.log("values", values);
+  const onSubmit = async (values: SignUpInput) => {
+    await register(values);
   };
 
   const onPressPasswordToggle = () => {
@@ -190,7 +192,7 @@ export default function SignUp() {
                   <Button
                     size="xl"
                     className="h-[60] rounded-lg"
-                    onPress={form.handleSubmit}
+                    onPress={() => form.handleSubmit()}
                   >
                     <ButtonText className="text-xs color-gold">
                       Sign up
