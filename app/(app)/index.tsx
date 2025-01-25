@@ -150,6 +150,7 @@ export default function HomeTab() {
         viewabilityConfig={viewabilityConfig.current}
         windowSize={2}
         onViewableItemsChanged={onViewCallBack}
+        showsVerticalScrollIndicator={false}
       />
       <CustomTab path="home" />
     </View>

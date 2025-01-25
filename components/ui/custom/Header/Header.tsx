@@ -16,7 +16,7 @@ const Header = () => {
 
   return (
     <HStack
-      className="absolute bg-red-400 px-6 w-full z-10"
+      className="absolute px-6 w-full z-10"
       style={{ top: insets.top + 10 }}
     >
       <HStack className="flex-1 items-center justify-between">
@@ -24,7 +24,7 @@ const Header = () => {
           <Image
             alt="Profile Picture"
             className="rounded-full bg-white"
-            size="md"
+            size="sm"
             source="https://picsum.photos/200"
           />
         </Pressable>
