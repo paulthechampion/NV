@@ -4,32 +4,50 @@ import { Redirect, Slot, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 import { useAuthStore } from "@/etc/store/authStore";
+import { supabase } from "@/etc/services/supabase";
 
 export default function AuthLayout() {
-  const {
-    hasHydrated,
-    hasCompletedSessionCheck,
-    checkSession,
-    session,
-    signOut,
-  } = useAuthStore();
-
-  useEffect(() => {
-    // signOut();
-  }, []);
+  const { hasHydrated, session, setSession, clearSession } = useAuthStore();
 
   useEffect(() => {
     /**
-     * Check for session when storage has hydrated
+     * Get the existing session from supabase
      */
-    if (hasHydrated) {
-      checkSession();
-    }
-  }, [hasHydrated]);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) return;
 
-  useEffect(() => {
-    console.log("session", session);
-  }, [session]);
+      /**
+       * Set the session if it's not null
+       */
+      setSession(session);
+    });
+
+    /**
+     * Here we listen for auth state changes from supabase.
+     * This is where the auth flow magic happens!
+     */
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN") {
+        if (!session) return;
+        setSession(session);
+      }
+      if (event === "SIGNED_OUT") {
+        /**
+         * Here you can add other cleanup logic or calls to functions / APIs
+         * before clearing the session. For example, alerting the user that
+         * they have been signed out.
+         */
+        clearSession();
+      }
+    });
+
+    return () => {
+      /**
+       * Got to clean up after ourselves! For real!
+       */
+      data.subscription.unsubscribe();
+    };
+  }, []);
 
   /**
    * While waiting for the store to hydrate show

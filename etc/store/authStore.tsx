@@ -3,50 +3,58 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React from "react";
 import { StyleSheet, View, ViewProps } from "react-native";
+import { Session } from "@supabase/supabase-js";
+import { supabase } from "../services/supabase";
 
-interface AuthStates {
+interface AuthState {
   isLoading: boolean;
   hasHydrated: boolean;
   hasCompletedSessionCheck: boolean;
-  session: StringOrNull;
-}
-
-interface AuthActions {
+  session: Session | null;
+  setSession: (session: Session) => void;
   signIn: (user: { email: string; password: string }) => Promise<void>;
-  signOut: () => void;
-  checkSession: () => void;
+  signOut: () => Promise<void>;
   clearSession: () => void;
   onRehydrate: (hasHydrated: boolean) => void;
 }
 
-type AuthStore = AuthStates & AuthActions;
-
-export const useAuthStore = create<AuthStore>()(
+export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       isLoading: true,
       hasHydrated: false,
       hasCompletedSessionCheck: false,
       session: null,
-      checkSession: () => {
-        console.log("Chgecking session...");
-        set({ hasCompletedSessionCheck: false });
-        /**
-         * Tepmorarily set a timeout to simulate a session check
-         */
-        setTimeout(() => {
-          set({ hasCompletedSessionCheck: true });
-          console.log("Session check completed");
-        }, 3000);
+      setSession: (session) => {
+        set({ session });
       },
       clearSession: () => {
         set({ session: null });
       },
       signIn: async (user) => {
-        set({ session: user.email });
+        set({ isLoading: true });
+
+        try {
+          const { error } = await supabase.auth.signInWithPassword({
+            email: user.email,
+            password: user.password,
+          });
+
+          if (error) {
+            throw error.message;
+          }
+        } catch (error) {
+          console.log("Error signing in", error);
+        } finally {
+          set({ isLoading: false });
+        }
       },
-      signOut: () => {
-        set({ session: null });
+      signOut: async () => {
+        /**
+         * Here you can do other stuff before the user signs out.
+         * Do some pre-signout cleanup if needed.
+         */
+        await supabase.auth.signOut();
       },
       onRehydrate: (hasHydrated) => {
         set({ hasHydrated });

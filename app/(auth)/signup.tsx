@@ -40,7 +40,6 @@ const SignupSchema = Yup.object().shape({
           .select("email")
           .eq("email", value)
           .single();
-        console.log("data", data);
 
         if (!data) return true;
 

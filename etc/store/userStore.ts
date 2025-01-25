@@ -20,9 +20,9 @@ export const userStore = create<UserState>()((set) => ({
   user: null,
   isLoading: false,
   createAccount: async (input) => {
-    try {
-      set({ isLoading: true });
+    set({ isLoading: true });
 
+    try {
       const {
         data: { user, session },
         error,
@@ -46,8 +46,6 @@ export const userStore = create<UserState>()((set) => ({
         });
 
       if (updateError) throw updateError;
-
-      console.log("updatedUser", updatedUser);
     } catch (error) {
       console.error(error);
     } finally {
