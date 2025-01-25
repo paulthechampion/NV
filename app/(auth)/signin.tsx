@@ -4,7 +4,7 @@ import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
-import { useAuthStore } from "@/etc/stores/auth";
+import { useAuthStore } from "@/etc/store/authStore";
 import { Ionicons } from "@expo/vector-icons";
 import { Link, router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -100,6 +100,7 @@ const SignIn = () => {
                 Login with Google
               </Text>
               <Image
+                alt="google-icon"
                 size="xs"
                 source={require("@/assets/images/google-icon-small.png")}
               />
@@ -113,6 +114,7 @@ const SignIn = () => {
                 Login with Apple
               </Text>
               <Image
+                alt="apple-icon"
                 size="xs"
                 source={require("@/assets/images/apple-icon-small.png")}
               />

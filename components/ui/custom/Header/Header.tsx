@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HStack } from "../../hstack";
 import { Image } from "../../image";
 import { Pressable } from "react-native";
-import { useAuthStore } from "@/etc/stores/auth";
+import { useAuthStore } from "@/etc/stores/authStore";
 
 const Header = () => {
   const insets = useSafeAreaInsets();

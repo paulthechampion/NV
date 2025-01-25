@@ -4,13 +4,68 @@ import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
-import { Ionicons } from "@expo/vector-icons";
 import { Link } from "expo-router";
-import React from "react";
+import React, { Fragment } from "react";
 import { SafeAreaView, ScrollView, Text, View } from "react-native";
+import { Formik, ErrorMessage } from "formik";
+import * as Yup from "yup";
+import { supabase } from "@/etc/services/supabase";
+
+type SignUpInput = {
+  fullName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
+
+const SignupSchema = Yup.object().shape({
+  fullName: Yup.string().required("Full name is required"),
+  email: Yup.string()
+    .email("Invalid email")
+    .required("Required")
+    .test({
+      name: "Valid",
+      message: "Invalid email",
+      test: (value) => {
+        return /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(value);
+      },
+    })
+    .test({
+      name: "unique",
+      message: "Email already exists",
+      test: async (value) => {
+        const { data } = await supabase
+          .from("users")
+          .select("email")
+          .eq("email", value)
+          .single();
+
+        console.log("data", data);
+
+        if (!data) return true;
+
+        return false;
+      },
+    }),
+  password: Yup.string().required("Required"),
+  confirmPassword: Yup.string()
+    .oneOf([Yup.ref("password")], "Passwords must match")
+    .required("Required"),
+});
 
 export default function SignUp() {
   const [showPassword, setShowPassword] = React.useState(false);
+
+  const initialValues: SignUpInput = {
+    fullName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  };
+
+  const onSubmit = (values: SignUpInput) => {
+    console.log("values", values);
+  };
 
   const onPressPasswordToggle = () => {
     setShowPassword((prev) => !prev);
@@ -41,90 +96,155 @@ export default function SignUp() {
           </VStack>
           <View className="w-full h-[20]" />
           <VStack space="lg">
-            <Input className="h-[60] rounded-lg">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Full Name"
-                keyboardType="default"
-                autoCapitalize="none"
-              />
-            </Input>
-
-            <Input className="h-[60] rounded-lg">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Email"
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            </Input>
-
-            <Input className="h-[60] rounded-lg">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Password"
-                type={showPassword ? "text" : "password"}
-              />
-              <InputSlot className="pr-3" onPress={onPressPasswordToggle}>
-                <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
-              </InputSlot>
-            </Input>
-
-            <Input className="h-[60] rounded-lg">
-              <InputField
-                className="font-montserrat-light text-xs"
-                placeholder="Confirm Password"
-                type={showPassword ? "text" : "password"}
-              />
-            </Input>
-
-            <Button size="xl" className="h-[60] rounded-lg">
-              <ButtonText className="text-xs color-gold">Sign up</ButtonText>
-            </Button>
-
-            <Text className="text-center font-montserrat-medium text-xs">
-              or
-            </Text>
-
-            <Button
-              variant="outline"
-              className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
+            <Formik
+              initialValues={initialValues}
+              validationSchema={SignupSchema}
+              onSubmit={onSubmit}
             >
-              <Text className="font-montserrat-light text-xs">
-                Sign up with Google
-              </Text>
-              <Image
-                size="xs"
-                source={require("@/assets/images/google-icon-small.png")}
-              />
-            </Button>
-            <Button
-              variant="outline"
-              className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
-            >
-              <Text className="font-montserrat-light text-xs">
-                Sign up with Apple
-              </Text>
-              <Image
-                size="xs"
-                source={require("@/assets/images/apple-icon-small.png")}
-              />
-            </Button>
+              {(form) => (
+                <Fragment>
+                  <VStack>
+                    <Input className="h-[60] rounded-lg m-0">
+                      <InputField
+                        className="font-montserrat-light text-xs m-0"
+                        placeholder="Full Name"
+                        keyboardType="default"
+                        autoCapitalize="none"
+                        onChangeText={form.handleChange("fullName")}
+                        onBlur={form.handleBlur("fullName")}
+                        value={form.values.fullName}
+                      />
+                    </Input>
+                    <ErrorMessage
+                      name="fullName"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
+                    />
+                  </VStack>
 
-            <VStack space="lg">
-              <Text className="text-xs font-montserrat-light text-center">
-                By Signing Up I agree to Siphile’s Terms of service and Privacy
-                Policy.
-              </Text>
-              <HStack className="items-center justify-center">
-                <Text className="text-xs font-montserrat-light text-center">
-                  I have don't have an account.
-                </Text>
-                <Link href="/signin" className="text-xs font-extra">
-                  Log In
-                </Link>
-              </HStack>
-            </VStack>
+                  <VStack>
+                    <Input className="h-[60] rounded-lg">
+                      <InputField
+                        className="font-montserrat-light text-xs"
+                        placeholder="Email"
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                        onChangeText={form.handleChange("email")}
+                        onBlur={form.handleBlur("email")}
+                        value={form.values.email}
+                      />
+                    </Input>
+                    <ErrorMessage
+                      name="email"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
+                    />
+                  </VStack>
+
+                  <VStack>
+                    <Input className="h-[60] rounded-lg">
+                      <InputField
+                        className="font-montserrat-light text-xs"
+                        placeholder="Password"
+                        type={showPassword ? "text" : "password"}
+                        onChangeText={form.handleChange("password")}
+                        onBlur={form.handleBlur("password")}
+                        value={form.values.password}
+                      />
+                      <InputSlot
+                        className="pr-3"
+                        onPress={onPressPasswordToggle}
+                      >
+                        <InputIcon as={showPassword ? EyeIcon : EyeOffIcon} />
+                      </InputSlot>
+                    </Input>
+                    <ErrorMessage
+                      name="password"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
+                    />
+                  </VStack>
+
+                  <VStack>
+                    <Input className="h-[60] rounded-lg">
+                      <InputField
+                        className="font-montserrat-light text-xs"
+                        placeholder="Confirm Password"
+                        type={showPassword ? "text" : "password"}
+                        onChangeText={form.handleChange("confirmPassword")}
+                        onBlur={form.handleBlur("confirmPassword")}
+                        value={form.values.confirmPassword}
+                      />
+                    </Input>
+                    <ErrorMessage
+                      name="confirmPassword"
+                      render={(msg) => (
+                        <Text className="text-red-500 text-xs">{msg}</Text>
+                      )}
+                    />
+                  </VStack>
+
+                  <Button
+                    size="xl"
+                    className="h-[60] rounded-lg"
+                    onPress={form.handleSubmit}
+                  >
+                    <ButtonText className="text-xs color-gold">
+                      Sign up
+                    </ButtonText>
+                  </Button>
+
+                  <Text className="text-center font-montserrat-medium text-xs">
+                    or
+                  </Text>
+
+                  <Button
+                    variant="outline"
+                    className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
+                  >
+                    <Text className="font-montserrat-light text-xs">
+                      Sign up with Google
+                    </Text>
+                    <Image
+                      alt="google-icon"
+                      size="xs"
+                      source={require("@/assets/images/google-icon-small.png")}
+                    />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="rounded-lg border border-[#DADADA] h-[60] items-center justify-between px-3"
+                  >
+                    <Text className="font-montserrat-light text-xs">
+                      Sign up with Apple
+                    </Text>
+                    <Image
+                      alt="apple-icon"
+                      size="xs"
+                      source={require("@/assets/images/apple-icon-small.png")}
+                    />
+                  </Button>
+
+                  <VStack space="lg">
+                    <Text className="text-xs font-montserrat-light text-center">
+                      By Signing Up I agree to Siphile’s Terms of service and
+                      Privacy Policy.
+                    </Text>
+                    <HStack className="items-center justify-center">
+                      <Text className="text-xs font-montserrat-light text-center">
+                        I have don't have an account.
+                      </Text>
+                      <Link href="/signin" className="text-xs font-extra">
+                        Log In
+                      </Link>
+                    </HStack>
+                  </VStack>
+                </Fragment>
+              )}
+            </Formik>
           </VStack>
         </View>
       </ScrollView>
