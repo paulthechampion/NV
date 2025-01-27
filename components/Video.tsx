@@ -10,6 +10,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { Image } from "./ui/image";
 import { HStack } from "./ui/hstack";
 import Header from "./ui/custom/Header/Header";
+import { useRouter } from "expo-router";
 
 export interface VideoHandler {
   pause: () => void;
@@ -17,11 +18,15 @@ export interface VideoHandler {
 }
 
 interface VideoProps {
+  comments?: number;
+  favorites?: number;
+  postType?: string;
   videoSource: VideoSource;
 }
 
 export const Video = forwardRef<VideoHandler, VideoProps>(
-  ({ videoSource }, ref) => {
+  ({ comments = 0, favorites = 0, postType, videoSource }, ref) => {
+    const router = useRouter();
     const { width, height } = useWindowDimensions();
     const insets = useSafeAreaInsets();
 
@@ -35,11 +40,15 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
     }));
 
     const renderTotalComments = () => {
-      return <Text className="text-white text-md font-roboto mt-2">1.4k</Text>;
+      return (
+        <Text className="text-white text-md font-roboto mt-2">{comments}</Text>
+      );
     };
 
     const renderTotalFavorites = () => {
-      return <Text className="text-white text-md font-roboto mt-2">1.4k</Text>;
+      return (
+        <Text className="text-white text-md font-roboto mt-2">{favorites}</Text>
+      );
     };
 
     const renderUserActions = () => {
@@ -65,7 +74,16 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
             </View>
           </Pressable>
 
-          <Pressable>
+          <Pressable
+            onPress={() => {
+              player.pause();
+              if (postType === "bid") {
+                router.navigate("/bid");
+              } else {
+                router.navigate("/purchase");
+              }
+            }}
+          >
             <View className="border-2 bg-black border-[#000301] rounded-full p-2 items-center justify-center">
               <Text className="font-kenia text-white text-3xl">NV</Text>
             </View>

@@ -9,11 +9,9 @@ import { SafeAreaView } from "react-native";
 export default function Search() {
   return (
     <SafeAreaView className="flex-1">
-      <Box className="flex-1">
-        <VStack>
-          <SearchBar />
-        </VStack>
-      </Box>
+      <VStack className="flex-1">
+        <SearchBar />
+      </VStack>
       <CustomTab path="search" />
     </SafeAreaView>
   );
