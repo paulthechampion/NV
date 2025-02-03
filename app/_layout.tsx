@@ -81,7 +81,7 @@ export default function RootLayout() {
   return (
     <GluestackUIProvider mode={colorMode}>
       <Slot />
-      <StatusBar style="auto" />
+      <StatusBar style="light" />
     </GluestackUIProvider>
   );
 }
