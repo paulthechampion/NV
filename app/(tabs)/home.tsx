@@ -10,7 +10,6 @@ import {
 import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
 import { useNavigation } from "expo-router";
-import { CustomTab } from "@/components";
 
 const assetId1 = require("@/assets/videos/1.mp4");
 const assetId2 = require("@/assets/videos/2.mp4");

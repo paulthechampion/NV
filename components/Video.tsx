@@ -4,13 +4,14 @@ import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { VStack } from "./ui/vstack";
 import CommentsIcon from "./ui/custom/icons/CommnetsIcon";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { CUSTOM_TAB_HEIGHT } from "./CustomTab";
+
 import HeartIcon from "./ui/custom/icons/HeartIcon";
-import { AntDesign } from "@expo/vector-icons";
 import { Image } from "./ui/image";
 import { HStack } from "./ui/hstack";
 import Header from "./ui/custom/Header/Header";
 import { useRouter } from "expo-router";
+
+const CUSTOM_TAB_HEIGHT = 80;
 
 export interface VideoHandler {
   pause: () => void;

@@ -1,5 +1,3 @@
-import { CustomTab, SearchBar } from "@/components";
-
 import { Box } from "@/components/ui/box";
 import { VStack } from "@/components/ui/vstack";
 
