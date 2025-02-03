@@ -129,7 +129,7 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
 
         <Pressable onPress={handleOnPressVideo}>
           <VideoView
-            style={{ width, height, backgroundColor: "green" }}
+            style={{ width, height }}
             player={player}
             nativeControls={false}
             contentFit="cover"
