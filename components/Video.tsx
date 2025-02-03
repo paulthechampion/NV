@@ -40,6 +40,17 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
       play: () => player.play(),
     }));
 
+    /**
+     * Toggle video playing / pause
+     */
+    const handleOnPressVideo = () => {
+      if (player.playing) {
+        player.pause();
+      } else {
+        player.play();
+      }
+    };
+
     const renderTotalComments = () => {
       return (
         <Text className="text-white text-md font-roboto mt-2">{comments}</Text>
@@ -116,12 +127,14 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
       <View style={{ width, height }}>
         <Header />
 
-        <VideoView
-          style={{ width, height, backgroundColor: "green" }}
-          player={player}
-          nativeControls={false}
-          contentFit="cover"
-        />
+        <Pressable onPress={handleOnPressVideo}>
+          <VideoView
+            style={{ width, height, backgroundColor: "green" }}
+            player={player}
+            nativeControls={false}
+            contentFit="cover"
+          />
+        </Pressable>
 
         {renderUserActions()}
 
