@@ -65,5 +65,5 @@ export default function AuthLayout() {
    * If the session is loaded and available,
    * mount the main application stack.
    */
-  return <Slot />;
+  return <Redirect href="/(tabs)/home" />;
 }

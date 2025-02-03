@@ -25,6 +25,7 @@ export default function HomeTab() {
   const { height } = useWindowDimensions();
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 });
 
+  const videosRef = useRef<FlatList<VideoSource>>(null);
   const videoRefs = useRef<VideoHandler[]>([]);
   const activeIndex = useRef(0);
 
@@ -93,8 +94,6 @@ export default function HomeTab() {
     videoRefs.current[activeIndex.current]?.pause();
   };
 
-  useEffect(() => {});
-
   const onViewCallBack = React.useCallback(
     (info: { viewableItems: Array<ViewToken>; changed: Array<ViewToken> }) => {
       info.changed.forEach((item) => {
@@ -134,6 +133,7 @@ export default function HomeTab() {
   return (
     <View className="flex-1 w-full h-full bg-black">
       <FlatList
+        ref={videosRef}
         disableIntervalMomentum
         data={list}
         keyExtractor={(_item, index) => String(index)}
@@ -152,7 +152,6 @@ export default function HomeTab() {
         onViewableItemsChanged={onViewCallBack}
         showsVerticalScrollIndicator={false}
       />
-      <CustomTab path="home" />
     </View>
   );
 }

@@ -12,7 +12,6 @@ export default function Search() {
       <VStack className="flex-1">
         <SearchBar />
       </VStack>
-      <CustomTab path="search" />
     </SafeAreaView>
   );
 }

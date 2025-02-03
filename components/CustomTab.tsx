@@ -10,7 +10,12 @@ import AddTabIcon from "./ui/custom/icons/AddTabIcon";
 
 export const CUSTOM_TAB_HEIGHT = 72;
 
-const CustomTab = ({ path }: { path: string }) => {
+interface CustomTabProps {
+  path: string;
+  onPress?: () => {};
+}
+
+const CustomTab: React.FC<CustomTabProps> = ({ path, onPress }) => {
   const insets = useSafeAreaInsets();
 
   const handlePress = (route: string) => {
