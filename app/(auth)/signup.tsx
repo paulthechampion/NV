@@ -113,7 +113,7 @@ export default function SignUp() {
               validationSchema={SignupSchema}
               onSubmit={onSubmit}
             >
-              {(form) => (
+              {({ ...formProps }) => (
                 <Fragment>
                   <VStack>
                     <Input className="h-[60] rounded-lg m-0">
@@ -122,9 +122,9 @@ export default function SignUp() {
                         placeholder="Full Name"
                         keyboardType="default"
                         autoCapitalize="none"
-                        onChangeText={form.handleChange("fullName")}
-                        onBlur={form.handleBlur("fullName")}
-                        value={form.values.fullName}
+                        onChangeText={formProps.handleChange("fullName")}
+                        onBlur={formProps.handleBlur("fullName")}
+                        value={formProps.values.fullName}
                       />
                     </Input>
                     <ErrorMessage
@@ -142,9 +142,9 @@ export default function SignUp() {
                         placeholder="Email"
                         keyboardType="email-address"
                         autoCapitalize="none"
-                        onChangeText={form.handleChange("email")}
-                        onBlur={form.handleBlur("email")}
-                        value={form.values.email}
+                        onChangeText={formProps.handleChange("email")}
+                        onBlur={formProps.handleBlur("email")}
+                        value={formProps.values.email}
                       />
                     </Input>
                     <ErrorMessage
@@ -161,9 +161,9 @@ export default function SignUp() {
                         className="font-montserrat-light text-xs"
                         placeholder="Password"
                         type={showPassword ? "text" : "password"}
-                        onChangeText={form.handleChange("password")}
-                        onBlur={form.handleBlur("password")}
-                        value={form.values.password}
+                        onChangeText={formProps.handleChange("password")}
+                        onBlur={formProps.handleBlur("password")}
+                        value={formProps.values.password}
                       />
                       <InputSlot
                         className="pr-3"
@@ -186,9 +186,9 @@ export default function SignUp() {
                         className="font-montserrat-light text-xs"
                         placeholder="Confirm Password"
                         type={showPassword ? "text" : "password"}
-                        onChangeText={form.handleChange("confirmPassword")}
-                        onBlur={form.handleBlur("confirmPassword")}
-                        value={form.values.confirmPassword}
+                        onChangeText={formProps.handleChange("confirmPassword")}
+                        onBlur={formProps.handleBlur("confirmPassword")}
+                        value={formProps.values.confirmPassword}
                       />
                     </Input>
                     <ErrorMessage
@@ -202,8 +202,8 @@ export default function SignUp() {
                   <Button
                     size="xl"
                     className="h-[60] rounded-lg disabled:opacity-50"
-                    onPress={() => form.handleSubmit()}
-                    disabled={!form.isValid || isLoading}
+                    onPress={() => formProps.handleSubmit()}
+                    disabled={!formProps.isValid || isLoading}
                   >
                     {isLoading ? (
                       <ButtonSpinner size="small" />

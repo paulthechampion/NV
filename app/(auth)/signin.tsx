@@ -1,6 +1,12 @@
 import { Button, ButtonSpinner, ButtonText } from "@/components/ui/button";
 import { HStack } from "@/components/ui/hstack";
 import { EyeIcon, EyeOffIcon } from "@/components/ui/icon";
+import {
+  Toast,
+  ToastDescription,
+  ToastTitle,
+  useToast,
+} from "@/components/ui/toast";
 import { Image } from "@/components/ui/image";
 import { Input, InputField, InputIcon, InputSlot } from "@/components/ui/input";
 import { VStack } from "@/components/ui/vstack";
@@ -41,6 +47,7 @@ const LoginSchema = Yup.object().shape({
 
 const SignIn = () => {
   const router = useRouter();
+  const toast = useToast();
   const { isLoading, signIn } = useAuthStore();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -50,12 +57,47 @@ const SignIn = () => {
     password: "",
   };
 
-  const onSubmit = async (values: LoginInput) => {
-    await signIn({
-      email: values.email,
-      password: values.password,
+  const [visibleToastId, setVisibleToastId] = useState<string>("");
+  const errorToast = ({ message }: { message: string }) => {
+    const toastId = Math.random();
+    setVisibleToastId(`${toastId}`);
+    toast.show({
+      id: `${toastId}`,
+      placement: "bottom",
+      duration: 10000,
+      render: ({ id }) => {
+        const uniqueToastId = "toast-" + id;
+        return (
+          <Toast
+            nativeID={uniqueToastId}
+            action="warning"
+            variant="solid"
+            className="bg-gold"
+          >
+            <ToastTitle>Error logging in.</ToastTitle>
+            <ToastDescription>{message}</ToastDescription>
+          </Toast>
+        );
+      },
     });
-    router.replace("/");
+  };
+
+  const showErrorToast = (message: string) => {
+    if (!toast.isActive(visibleToastId)) {
+      errorToast({ message });
+    }
+  };
+
+  const onSubmit = async (values: LoginInput) => {
+    try {
+      await signIn({
+        email: values.email,
+        password: values.password,
+      });
+      router.replace("/");
+    } catch (error) {
+      showErrorToast(`${error}`);
+    }
   };
 
   const onPressPasswordToggle = () => {

@@ -5,20 +5,19 @@ import { HStack } from "../../hstack";
 import { Image } from "../../image";
 import { Pressable } from "react-native";
 import { useAuthStore } from "@/etc/store/authStore";
+import { useRouter } from "expo-router";
 
 const Header = () => {
-  const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { signOut } = useAuthStore();
 
-  const handleOnPress = () => {
-    signOut();
+  const handleOnPress = async () => {
+    await signOut();
+    router.replace("/signin");
   };
 
   return (
-    <HStack
-      className="absolute px-6 w-full z-10"
-      style={{ top: insets.top + 10 }}
-    >
+    <HStack className="absolute px-6 pt-5 w-full z-10">
       <HStack className="flex-1 items-center justify-between">
         <Pressable onPress={handleOnPress}>
           <Image

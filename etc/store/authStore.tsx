@@ -49,7 +49,7 @@ export const useAuthStore = create<AuthState>()(
 
           set({ session });
         } catch (error) {
-          console.log("Error signing in", error);
+          throw error;
         } finally {
           set({ isLoading: false });
         }
@@ -59,7 +59,12 @@ export const useAuthStore = create<AuthState>()(
          * Here you can do other stuff before the user signs out.
          * Do some pre-signout cleanup if needed.
          */
-        await supabase.auth.signOut();
+        try {
+          await supabase.auth.signOut();
+          set({ session: null });
+        } catch (error) {
+          console.log("Error signing out", error);
+        }
       },
       onRehydrate: (hasHydrated) => {
         set({ hasHydrated });

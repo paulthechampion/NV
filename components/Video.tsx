@@ -10,6 +10,9 @@ import { Image } from "./ui/image";
 import { HStack } from "./ui/hstack";
 import Header from "./ui/custom/Header/Header";
 import { useRouter } from "expo-router";
+import { Box } from "./ui/box";
+import { Icon } from "./ui/icon";
+import { Ionicons } from "@expo/vector-icons";
 
 const CUSTOM_TAB_HEIGHT = 80;
 
@@ -27,9 +30,10 @@ interface VideoProps {
 
 export const Video = forwardRef<VideoHandler, VideoProps>(
   ({ comments = 0, favorites = 0, postType, videoSource }, ref) => {
-    const router = useRouter();
-    const { width, height } = useWindowDimensions();
     const insets = useSafeAreaInsets();
+    const router = useRouter();
+    const { width, height: windowHeight } = useWindowDimensions();
+    const height = windowHeight - insets.top;
 
     const player = useVideoPlayer(videoSource, (player) => {
       player.loop = true;
@@ -66,22 +70,23 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
     const renderUserActions = () => {
       return (
         <VStack
-          className="absolute right-8 bottom-0 h-[240]"
+          className="absolute right-8 shadow-soft-4"
           style={{
-            bottom: insets.bottom + CUSTOM_TAB_HEIGHT * 2,
+            bottom: insets.bottom + 25 + CUSTOM_TAB_HEIGHT,
           }}
           space="4xl"
         >
           <Pressable>
             <View className="items-center justify-center">
-              <CommentsIcon width={48} height={65} />
+              {/* <CommentsIcon width={48} height={65} /> */}
+              <Ionicons name="chatbubble" size={60} color="white" />
               {renderTotalComments()}
             </View>
           </Pressable>
 
           <Pressable>
             <View className="items-center justify-center">
-              <HeartIcon width={48} height={44} />
+              <Ionicons name="heart" size={60} color="white" />
               {renderTotalFavorites()}
             </View>
           </Pressable>
@@ -96,9 +101,9 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
               }
             }}
           >
-            <View className="border-2 bg-black border-[#000301] rounded-full p-2 items-center justify-center">
+            <Box className="border-2 bg-[#00000080] border-[#000301] w-[60] h-[60] rounded-full p-4 items-center justify-center">
               <Text className="font-kenia text-white text-3xl">NV</Text>
-            </View>
+            </Box>
           </Pressable>
         </VStack>
       );
@@ -108,7 +113,7 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
       return (
         <HStack
           className="absolute left-6 items-center justify-center"
-          style={{ bottom: insets.bottom + 40 + CUSTOM_TAB_HEIGHT }}
+          style={{ bottom: insets.bottom + 25 + CUSTOM_TAB_HEIGHT }}
           space="lg"
         >
           <View className="rounded-full w-[48] h-[48]">
@@ -125,8 +130,6 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
 
     return (
       <View style={{ width, height }}>
-        <Header />
-
         <Pressable onPress={handleOnPressVideo}>
           <VideoView
             style={{ width, height }}

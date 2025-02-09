@@ -10,6 +10,9 @@ import {
 import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
 import { useNavigation } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { Container, Header } from "@/components/ui/custom";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const assetId1 = require("@/assets/videos/1.mp4");
 const assetId2 = require("@/assets/videos/2.mp4");
@@ -18,10 +21,12 @@ const assetId4 = require("@/assets/videos/4.mp4");
 const assetId5 = require("@/assets/videos/5.mp4");
 
 export default function HomeTab() {
+  const insets = useSafeAreaInsets();
   const isScreenActive = useRef(true);
   const navigation = useNavigation();
 
-  const { height } = useWindowDimensions();
+  const { height: windowHeight } = useWindowDimensions();
+  const height = windowHeight - insets.top;
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 });
 
   const videosRef = useRef<FlatList<VideoSource>>(null);
@@ -130,7 +135,9 @@ export default function HomeTab() {
   }, [navigation]);
 
   return (
-    <View className="flex-1 w-full h-full bg-black">
+    <Container>
+      <Header />
+
       <FlatList
         ref={videosRef}
         disableIntervalMomentum
@@ -151,6 +158,6 @@ export default function HomeTab() {
         onViewableItemsChanged={onViewCallBack}
         showsVerticalScrollIndicator={false}
       />
-    </View>
+    </Container>
   );
 }

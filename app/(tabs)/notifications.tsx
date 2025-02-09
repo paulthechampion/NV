@@ -1,13 +1,15 @@
-import { VStack } from "@/components/ui/vstack";
 import React from "react";
-import { SafeAreaView, Text } from "react-native";
+import { Text } from "react-native";
+
+import { Box } from "@/components/ui/box";
+import { Container } from "@/components/ui/custom";
 
 export default function NotificationsScreen() {
   return (
-    <SafeAreaView className="flex-1">
-      <VStack className="items-center">
+    <Container>
+      <Box className="py-5 px-6">
         <Text>Notifications</Text>
-      </VStack>
-    </SafeAreaView>
+      </Box>
+    </Container>
   );
 }

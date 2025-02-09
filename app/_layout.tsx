@@ -80,7 +80,7 @@ export default function RootLayout() {
 
   return (
     <GluestackUIProvider mode={colorMode}>
-      <Slot />
+      <Stack screenOptions={{ headerShown: false }} />
       <StatusBar style="light" />
     </GluestackUIProvider>
   );

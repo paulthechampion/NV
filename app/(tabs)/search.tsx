@@ -1,17 +1,15 @@
-import { SearchBar } from "@/components";
-
-import { Box } from "@/components/ui/box";
-import { VStack } from "@/components/ui/vstack";
-
 import React from "react";
-import { SafeAreaView } from "react-native";
+
+import { SearchBar } from "@/components";
+import { Container } from "@/components/ui/custom";
+import { Box } from "@/components/ui/box";
 
 export default function Search() {
   return (
-    <SafeAreaView className="flex-1">
-      <VStack className="flex-1">
+    <Container>
+      <Box className="py-5">
         <SearchBar />
-      </VStack>
-    </SafeAreaView>
+      </Box>
+    </Container>
   );
 }
