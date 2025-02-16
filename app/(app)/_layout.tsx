@@ -1,53 +1,10 @@
 import React, { useEffect } from "react";
-import { ImageBackground, SafeAreaView, StyleSheet, Text } from "react-native";
-import { Redirect, Slot, Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { Redirect } from "expo-router";
 
 import { useAuthStore } from "@/etc/store/authStore";
-import { supabase } from "@/etc/services/supabase";
 
 export default function AuthLayout() {
-  const { hasHydrated, session, clearSession } = useAuthStore();
-
-  useEffect(() => {
-    /**
-     * Here we listen for auth state changes from supabase.
-     */
-    const { data } = supabase.auth.onAuthStateChange((event, _session) => {
-      if (event === "SIGNED_OUT") {
-        /**
-         * Here you can add other cleanup logic or calls to functions / APIs
-         * before clearing the session. For example, alerting the user that
-         * they have been signed out.
-         */
-        clearSession();
-      }
-    });
-
-    return () => {
-      /**
-       * Got to clean up after ourselves! For real!
-       */
-      data.subscription.unsubscribe();
-    };
-  }, []);
-
-  /**
-   * While waiting for the store to hydrate show
-   * the loading screen.
-   */
-  if (!hasHydrated) {
-    return (
-      <SafeAreaView className="flex-1 bg-black items-center justify-center">
-        <ImageBackground
-          style={StyleSheet.absoluteFillObject}
-          source={require("@/assets/images/splash.png")}
-        />
-        <Text className="text-gold font-kenia font-[100]">NV</Text>
-        <StatusBar style="light" />
-      </SafeAreaView>
-    );
-  }
+  const { session } = useAuthStore();
 
   /**
    * If the session is not loaded or available,

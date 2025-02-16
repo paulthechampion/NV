@@ -1,5 +1,5 @@
 import "@/global.css";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFonts } from "expo-font";
 import {
   useFonts as useGoogleFonts,
@@ -22,10 +22,11 @@ import {
   Montserrat_800ExtraBold_Italic,
   Montserrat_900Black_Italic,
 } from "@expo-google-fonts/montserrat";
-import { Slot, SplashScreen, Stack } from "expo-router";
+import { SplashScreen, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 
 import { GluestackUIProvider } from "@/components/ui/gluestack-ui-provider";
+import { AuthProvider } from "@/etc/store/authStore";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -60,7 +61,7 @@ export default function RootLayout() {
     Montserrat_900Black_Italic,
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (loaded || error || googleFontsLoaded || googleFontsError) {
       if (error) {
         console.log("Error loading fonts:", error);
@@ -80,8 +81,10 @@ export default function RootLayout() {
 
   return (
     <GluestackUIProvider mode={colorMode}>
-      <Stack screenOptions={{ headerShown: false }} />
-      <StatusBar style="light" />
+      <AuthProvider>
+        <Stack screenOptions={{ headerShown: false }} />
+        <StatusBar style="light" />
+      </AuthProvider>
     </GluestackUIProvider>
   );
 }

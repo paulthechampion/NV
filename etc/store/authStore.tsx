@@ -1,10 +1,12 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { StyleSheet, View, ViewProps } from "react-native";
 import { Session } from "@supabase/supabase-js";
 import { supabase } from "../services/supabase";
+import { Box } from "@/components/ui/box";
+import { Spinner } from "@/components/ui/spinner";
 
 interface AuthState {
   isLoading: boolean;
@@ -83,3 +85,42 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
+
+type AuthProviderProps = {
+  children: React.ReactNode;
+};
+
+export const AuthProvider = ({ children }: AuthProviderProps) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const { hasHydrated, setSession } = useAuthStore();
+
+  useEffect(() => {
+    /**
+     * Make sure to get the existing session from supabase
+     */
+    async function initialize() {
+      try {
+        setIsLoading(true);
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        if (data.session) setSession(data.session);
+      } catch (error) {
+        console.log("Error", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    initialize();
+  }, []);
+
+  if (!hasHydrated || isLoading) {
+    return (
+      <Box className="flex-1 items-center justify-center">
+        <Spinner />
+      </Box>
+    );
+  }
+
+  return <Fragment>{children}</Fragment>;
+};

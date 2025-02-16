@@ -89,7 +89,6 @@ const SignIn = () => {
   };
 
   const onSubmit = async (values: LoginInput) => {
-    console.log("was i called ");
     try {
       await signIn({
         email: values.email,
