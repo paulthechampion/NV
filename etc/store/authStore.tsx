@@ -18,13 +18,17 @@ interface AuthState {
   onRehydrate: (hasHydrated: boolean) => void;
 }
 
+const initialValues = {
+  isLoading: false,
+  hasHydrated: false,
+  hasCompletedSessionCheck: false,
+  session: null,
+};
+
 export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
-      isLoading: true,
-      hasHydrated: false,
-      hasCompletedSessionCheck: false,
-      session: null,
+      ...initialValues,
       setSession: (session) => {
         set({ session });
       },
@@ -67,7 +71,7 @@ export const useAuthStore = create<AuthState>()(
         }
       },
       onRehydrate: (hasHydrated) => {
-        set({ hasHydrated });
+        set({ ...initialValues, hasHydrated });
       },
     }),
     {
@@ -79,26 +83,3 @@ export const useAuthStore = create<AuthState>()(
     }
   )
 );
-
-export const AuthProvider = (props: {
-  children: React.ReactNode;
-  style?: ViewProps["style"];
-}) => {
-  const { checkSession } = useAuthStore();
-
-  React.useEffect(() => {
-    checkSession();
-  }, []);
-
-  return (
-    <View
-      style={[
-        { flex: 1, width: "100%", height: "100%" },
-        // Apply custom style if provided
-        props.style,
-      ]}
-    >
-      {props.children}
-    </View>
-  );
-};
