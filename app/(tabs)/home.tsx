@@ -3,14 +3,12 @@ import {
   FlatList,
   ListRenderItemInfo,
   useWindowDimensions,
-  View,
   ViewToken,
 } from "react-native";
 
 import { Video, VideoHandler } from "@/components/Video";
 import { VideoSource } from "expo-video";
 import { useNavigation } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import { Container, Header } from "@/components/ui/custom";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -33,62 +31,81 @@ export default function HomeTab() {
   const videoRefs = useRef<VideoHandler[]>([]);
   const activeIndex = useRef(0);
 
-  const list: VideoSource[] = useMemo(
-    () => [
-      {
+  const posts: Post[] = [
+    {
+      id: 1,
+      title: "Video 1",
+      postType: "auction",
+      videoSource: {
         assetId: assetId1,
         metadata: {
           title: "Video 1",
           artist: "Artist 1",
         },
       },
-      {
+    },
+    {
+      id: 2,
+      title: "Video 2",
+      postType: "direct_sale",
+      videoSource: {
         assetId: assetId2,
         metadata: {
           title: "Video 2",
           artist: "Artist 2",
         },
       },
-      {
+    },
+    {
+      id: 3,
+      title: "Video 3",
+      postType: "auction",
+      videoSource: {
         assetId: assetId3,
         metadata: {
           title: "Video 3",
           artist: "Artist 3",
         },
       },
-      {
+    },
+    {
+      id: 4,
+      title: "Video 4",
+      postType: "direct_sale",
+      videoSource: {
         assetId: assetId4,
         metadata: {
           title: "Video 4",
           artist: "Artist 4",
         },
       },
-      {
+    },
+    {
+      id: 5,
+      title: "Video 5",
+      postType: "auction",
+      videoSource: {
         assetId: assetId5,
         metadata: {
           title: "Video 5",
           artist: "Artist 5",
         },
       },
-    ],
-    []
-  );
-
-  const renderItem = useCallback(
-    (itemProps: ListRenderItemInfo<VideoSource>) => {
-      return (
-        <Video
-          ref={(ref) => {
-            if (ref) {
-              videoRefs.current[itemProps.index] = ref;
-            }
-          }}
-          videoSource={itemProps.item}
-        />
-      );
     },
-    []
-  );
+  ];
+
+  const renderItem = useCallback((itemProps: ListRenderItemInfo<Post>) => {
+    return (
+      <Video
+        ref={(ref) => {
+          if (ref) {
+            videoRefs.current[itemProps.index] = ref;
+          }
+        }}
+        item={itemProps.item}
+      />
+    );
+  }, []);
 
   const playCurrentVideo = () => {
     videoRefs.current[activeIndex.current]?.play();
@@ -137,11 +154,10 @@ export default function HomeTab() {
   return (
     <Container>
       <Header />
-
       <FlatList
         ref={videosRef}
         disableIntervalMomentum
-        data={list}
+        data={posts}
         keyExtractor={(_item, index) => String(index)}
         renderItem={renderItem}
         decelerationRate={"fast"}

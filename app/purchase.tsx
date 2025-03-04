@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { ScrollView, TouchableOpacity } from "react-native";
 import { useRouter } from "expo-router";
 
@@ -54,26 +54,12 @@ const AvatarCard = () => {
 export default function PurchaseScreen() {
   const router = useRouter();
 
-  const bids = Array.from([
-    "Emilia Jones",
-    "Ashley Arse",
-    "Samantha Jones",
-    "Jack Jones",
-    "Clark Kent",
-    "Bruce Wayne",
-    "Tony Stark",
-  ]).map((name) => {
-    return {
-      name,
-      amount: getRandomAmount(),
-      time: "9D 14H 27M 02S",
-      photo: "https://picsum.photos/200?random=" + Math.random(),
-    };
-  });
+  const [isPurchased, setIsPurchased] = useState(false);
+  const price = useMemo(() => getRandomAmount(500, 10000), []);
 
-  const higehestBid = bids.reduce((prev, current) =>
-    prev.amount > current.amount ? prev : current
-  );
+  const handleOnPurchase = () => {
+    setIsPurchased(true);
+  };
 
   return (
     <Container>
@@ -120,66 +106,29 @@ export default function PurchaseScreen() {
           <HStack className="items-center justify-between w-full">
             <VStack>
               <Text className="font-montserrat-bold text-xl">
-                {formatCurrency(higehestBid.amount)}
+                {formatCurrency(price)}
               </Text>
-              <Text className="text-sm text-gray-500">Current Bid</Text>
-            </VStack>
-            <VStack className="items-end">
-              <Text className="text-lg text-gray-500 line-through">
-                10D 14H 27M 02S
-              </Text>
-              <Text className="text-sm text-gray-500">Auction Ends</Text>
+              <Text className="text-sm text-gray-500">10% off</Text>
             </VStack>
           </HStack>
-          <VStack space="md">
-            {bids.map((_, index) => (
-              <HStack
-                key={index}
-                className="w-full items-center justify-between"
-              >
-                <HStack space="lg">
-                  <Avatar size="md">
-                    <AvatarFallbackText>{_.name}</AvatarFallbackText>
-                    <AvatarImage source={{ uri: _.photo }} />
-                  </Avatar>
-                  <VStack space="xs">
-                    <Text className="font-montserrat-bold">{_.name}</Text>
-                    <Text className="text-xs text-gray-500">{_.time}</Text>
-                  </VStack>
-                </HStack>
-                <Text className="text-xl font-montserrat-bold text-black">
-                  {formatCurrency(_.amount)}
-                </Text>
-              </HStack>
-            ))}
-          </VStack>
         </VStack>
-        <Divider />
-        <HStack className="px-6 py-4 justify-between items-center w-full">
-          <VStack className="w-1/3">
-            <Text className="text-sm text-gray-500">Highest Bid</Text>
-            <Text className="font-montserrat-bold text-lg">
-              {formatCurrency(higehestBid.amount)}
-            </Text>
-          </VStack>
-          <HStack space="sm" className="justify-end w-2/3">
-            <Input size="md" className="w-1/2">
-              <InputSlot className="px-2">
-                <Text className="font-montserrat-bold">$</Text>
-              </InputSlot>
-              <InputField
-                className="pl-0 font-montserrat-bold"
-                keyboardType="numeric"
-              />
-            </Input>
-            <Button className="bg-gold" action="primary" size="md">
-              <ButtonText className="font-montserrat-bold text-black">
-                PLACE BID
-              </ButtonText>
-            </Button>
-          </HStack>
+        <Spacer size={16} />
+        <HStack className="px-6 justify-between w-full">
+          <Button
+            className="bg-gold flex-1 h-20 shadow disabled:opacity-70"
+            action="primary"
+            size="xl"
+            disabled={isPurchased}
+            onPress={handleOnPurchase}
+          >
+            <ButtonText
+              className="font-montserrat-bold text-black"
+              style={{ color: isPurchased ? "#ffffff" : "#0000000" }}
+            >
+              PURCHASE
+            </ButtonText>
+          </Button>
         </HStack>
-        <Divider />
         <Spacer size={20} />
       </ScrollView>
     </Container>

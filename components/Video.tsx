@@ -1,17 +1,13 @@
-import { useVideoPlayer, VideoSource, VideoView } from "expo-video";
-import React, { forwardRef, useEffect, useImperativeHandle } from "react";
+import { useVideoPlayer, VideoView } from "expo-video";
+import React, { forwardRef, useImperativeHandle } from "react";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { VStack } from "./ui/vstack";
-import CommentsIcon from "./ui/custom/icons/CommnetsIcon";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import HeartIcon from "./ui/custom/icons/HeartIcon";
 import { Image } from "./ui/image";
 import { HStack } from "./ui/hstack";
-import Header from "./ui/custom/Header/Header";
 import { useRouter } from "expo-router";
 import { Box } from "./ui/box";
-import { Icon } from "./ui/icon";
 import { Ionicons } from "@expo/vector-icons";
 
 const CUSTOM_TAB_HEIGHT = 80;
@@ -24,12 +20,12 @@ export interface VideoHandler {
 interface VideoProps {
   comments?: number;
   favorites?: number;
-  postType?: string;
-  videoSource: VideoSource;
+  item: Post;
 }
 
 export const Video = forwardRef<VideoHandler, VideoProps>(
-  ({ comments = 0, favorites = 0, postType, videoSource }, ref) => {
+  ({ comments = 0, favorites = 0, item }, ref) => {
+    const { postType, videoSource } = item;
     const insets = useSafeAreaInsets();
     const router = useRouter();
     const { width, height: windowHeight } = useWindowDimensions();
@@ -94,7 +90,7 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
           <Pressable
             onPress={() => {
               player.pause();
-              if (postType === "bid") {
+              if (postType === "auction") {
                 router.navigate("/bid");
               } else {
                 router.navigate("/purchase");
