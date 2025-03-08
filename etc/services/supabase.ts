@@ -4,6 +4,63 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
 import { Database } from "../types/database.types";
 
+type Tables = Database["public"]["Tables"];
+
+export type PostWithRelations = Tables["posts"]["Row"] & {
+  likes: Tables["likes"]["Row"][];
+  comments: Tables["comments"]["Row"][];
+  views: Tables["views"]["Row"][];
+  bids: Tables["bids"]["Row"][];
+  user: Tables["users"]["Row"];
+};
+
+export const postServices = {
+  getPostsForHome: async (): Promise<PostWithRelations[]> => {
+    const { data: posts, error: postsError } = await supabase
+      .from("posts")
+      .select(
+        `
+        *,
+        likes (*),
+        comments (*),
+        views (*),
+        bids (*),
+        user:users!posts_user_id_fkey(*)
+      `
+      )
+      .order("created_at", { ascending: false });
+
+    if (postsError) {
+      throw new Error(`Error fetching posts: ${postsError.message}`);
+    }
+
+    return posts as unknown as PostWithRelations[];
+  },
+
+  getPostById: async (postId: number): Promise<PostWithRelations | null> => {
+    const { data: post, error: postError } = await supabase
+      .from("posts")
+      .select(
+        `
+        *,
+        likes (*),
+        comments (*),
+        views (*),
+        bids (*),
+        user:users!posts_user_id_fkey(*)
+      `
+      )
+      .eq("id", postId)
+      .single();
+
+    if (postError) {
+      throw new Error(`Error fetching post: ${postError.message}`);
+    }
+
+    return post as unknown as PostWithRelations;
+  },
+};
+
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || "";
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || "";
 

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   FlatList,
   ListRenderItemInfo,
+  RefreshControl,
   useWindowDimensions,
   ViewToken,
 } from "react-native";
@@ -44,54 +45,54 @@ export default function HomeTab() {
         },
       },
     },
-    {
-      id: 2,
-      title: "Video 2",
-      postType: "direct_sale",
-      videoSource: {
-        assetId: assetId2,
-        metadata: {
-          title: "Video 2",
-          artist: "Artist 2",
-        },
-      },
-    },
-    {
-      id: 3,
-      title: "Video 3",
-      postType: "auction",
-      videoSource: {
-        assetId: assetId3,
-        metadata: {
-          title: "Video 3",
-          artist: "Artist 3",
-        },
-      },
-    },
-    {
-      id: 4,
-      title: "Video 4",
-      postType: "direct_sale",
-      videoSource: {
-        assetId: assetId4,
-        metadata: {
-          title: "Video 4",
-          artist: "Artist 4",
-        },
-      },
-    },
-    {
-      id: 5,
-      title: "Video 5",
-      postType: "auction",
-      videoSource: {
-        assetId: assetId5,
-        metadata: {
-          title: "Video 5",
-          artist: "Artist 5",
-        },
-      },
-    },
+    // {
+    //   id: 2,
+    //   title: "Video 2",
+    //   postType: "direct_sale",
+    //   videoSource: {
+    //     assetId: assetId2,
+    //     metadata: {
+    //       title: "Video 2",
+    //       artist: "Artist 2",
+    //     },
+    //   },
+    // },
+    // {
+    //   id: 3,
+    //   title: "Video 3",
+    //   postType: "auction",
+    //   videoSource: {
+    //     assetId: assetId3,
+    //     metadata: {
+    //       title: "Video 3",
+    //       artist: "Artist 3",
+    //     },
+    //   },
+    // },
+    // {
+    //   id: 4,
+    //   title: "Video 4",
+    //   postType: "direct_sale",
+    //   videoSource: {
+    //     assetId: assetId4,
+    //     metadata: {
+    //       title: "Video 4",
+    //       artist: "Artist 4",
+    //     },
+    //   },
+    // },
+    // {
+    //   id: 5,
+    //   title: "Video 5",
+    //   postType: "auction",
+    //   videoSource: {
+    //     assetId: assetId5,
+    //     metadata: {
+    //       title: "Video 5",
+    //       artist: "Artist 5",
+    //     },
+    //   },
+    // },
   ];
 
   const renderItem = useCallback((itemProps: ListRenderItemInfo<Post>) => {
@@ -173,6 +174,7 @@ export default function HomeTab() {
         windowSize={2}
         onViewableItemsChanged={onViewCallBack}
         showsVerticalScrollIndicator={false}
+        style={{ backgroundColor: "#000" }}
       />
     </Container>
   );

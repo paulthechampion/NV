@@ -23,6 +23,14 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "The app needs access to your camera so you can take pictures.",
+          "microphonePermission": "The app needs access to your microphone so you can record videos.",
+          "recordAudioAndroid": true
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
