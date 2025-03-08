@@ -1,10 +1,12 @@
-import React, { useCallback, useEffect, useMemo, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FlatList,
   ListRenderItemInfo,
   RefreshControl,
   useWindowDimensions,
   ViewToken,
+  ActivityIndicator,
+  Text,
 } from "react-native";
 
 import { Video, VideoHandler } from "@/components/Video";
@@ -12,12 +14,13 @@ import { VideoSource } from "expo-video";
 import { useNavigation } from "expo-router";
 import { Container, Header } from "@/components/ui/custom";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { postServices, PostWithRelations } from "@/etc/services/supabase";
 
-const assetId1 = require("@/assets/videos/1.mp4");
-const assetId2 = require("@/assets/videos/2.mp4");
-const assetId3 = require("@/assets/videos/3.mp4");
-const assetId4 = require("@/assets/videos/4.mp4");
-const assetId5 = require("@/assets/videos/5.mp4");
+interface Post {
+  id: number;
+  postType: "auction" | "direct_sale";
+  videoSource: VideoSource;
+}
 
 export default function HomeTab() {
   const insets = useSafeAreaInsets();
@@ -28,85 +31,61 @@ export default function HomeTab() {
   const height = windowHeight - insets.top;
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 });
 
-  const videosRef = useRef<FlatList<VideoSource>>(null);
+  const videosRef = useRef<FlatList<PostWithRelations>>(null);
   const videoRefs = useRef<VideoHandler[]>([]);
   const activeIndex = useRef(0);
 
-  const posts: Post[] = [
-    {
-      id: 1,
-      title: "Video 1",
-      postType: "auction",
-      videoSource: {
-        assetId: assetId1,
-        metadata: {
-          title: "Video 1",
-          artist: "Artist 1",
-        },
-      },
-    },
-    // {
-    //   id: 2,
-    //   title: "Video 2",
-    //   postType: "direct_sale",
-    //   videoSource: {
-    //     assetId: assetId2,
-    //     metadata: {
-    //       title: "Video 2",
-    //       artist: "Artist 2",
-    //     },
-    //   },
-    // },
-    // {
-    //   id: 3,
-    //   title: "Video 3",
-    //   postType: "auction",
-    //   videoSource: {
-    //     assetId: assetId3,
-    //     metadata: {
-    //       title: "Video 3",
-    //       artist: "Artist 3",
-    //     },
-    //   },
-    // },
-    // {
-    //   id: 4,
-    //   title: "Video 4",
-    //   postType: "direct_sale",
-    //   videoSource: {
-    //     assetId: assetId4,
-    //     metadata: {
-    //       title: "Video 4",
-    //       artist: "Artist 4",
-    //     },
-    //   },
-    // },
-    // {
-    //   id: 5,
-    //   title: "Video 5",
-    //   postType: "auction",
-    //   videoSource: {
-    //     assetId: assetId5,
-    //     metadata: {
-    //       title: "Video 5",
-    //       artist: "Artist 5",
-    //     },
-    //   },
-    // },
-  ];
+  const [posts, setPosts] = useState<PostWithRelations[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const renderItem = useCallback((itemProps: ListRenderItemInfo<Post>) => {
-    return (
-      <Video
-        ref={(ref) => {
-          if (ref) {
-            videoRefs.current[itemProps.index] = ref;
-          }
-        }}
-        item={itemProps.item}
-      />
-    );
+  const fetchPosts = async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      const fetchedPosts = await postServices.getPostsForHome();
+      setPosts(fetchedPosts);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to fetch posts");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPosts();
   }, []);
+
+  const renderItem = useCallback(
+    (itemProps: ListRenderItemInfo<PostWithRelations>) => {
+      // Transform PostWithRelations to Post
+      const post: Post = {
+        id: itemProps.item.id,
+        postType: itemProps.item.type === "auction" ? "auction" : "direct_sale",
+        videoSource: {
+          uri: itemProps.item.video_url,
+          metadata: {
+            title: itemProps.item.title,
+            artist: itemProps.item.user.name,
+          },
+        },
+      };
+
+      return (
+        <Video
+          ref={(ref) => {
+            if (ref) {
+              videoRefs.current[itemProps.index] = ref;
+            }
+          }}
+          item={post}
+          comments={itemProps.item.comments.length}
+          favorites={itemProps.item.likes.length}
+        />
+      );
+    },
+    []
+  );
 
   const playCurrentVideo = () => {
     videoRefs.current[activeIndex.current]?.play();
@@ -155,27 +134,38 @@ export default function HomeTab() {
   return (
     <Container>
       <Header />
-      <FlatList
-        ref={videosRef}
-        disableIntervalMomentum
-        data={posts}
-        keyExtractor={(_item, index) => String(index)}
-        renderItem={renderItem}
-        decelerationRate={"fast"}
-        getItemLayout={(_item, index) => {
-          return { length: height, offset: height * index, index };
-        }}
-        initialNumToRender={2}
-        maxToRenderPerBatch={2}
-        snapToAlignment={"center"}
-        snapToInterval={height}
-        updateCellsBatchingPeriod={50}
-        viewabilityConfig={viewabilityConfig.current}
-        windowSize={2}
-        onViewableItemsChanged={onViewCallBack}
-        showsVerticalScrollIndicator={false}
-        style={{ backgroundColor: "#000" }}
-      />
+      {isLoading ? (
+        <ActivityIndicator size="large" color="#fff" style={{ flex: 1 }} />
+      ) : error ? (
+        <Text style={{ color: "#fff", textAlign: "center", marginTop: 20 }}>
+          {error}
+        </Text>
+      ) : (
+        <FlatList
+          ref={videosRef}
+          disableIntervalMomentum
+          data={posts}
+          keyExtractor={(_item, index) => String(index)}
+          renderItem={renderItem}
+          decelerationRate={"fast"}
+          getItemLayout={(_item, index) => {
+            return { length: height, offset: height * index, index };
+          }}
+          initialNumToRender={2}
+          maxToRenderPerBatch={2}
+          snapToAlignment={"center"}
+          snapToInterval={height}
+          updateCellsBatchingPeriod={50}
+          viewabilityConfig={viewabilityConfig.current}
+          windowSize={2}
+          onViewableItemsChanged={onViewCallBack}
+          showsVerticalScrollIndicator={false}
+          style={{ backgroundColor: "#000" }}
+          refreshControl={
+            <RefreshControl refreshing={isLoading} onRefresh={fetchPosts} />
+          }
+        />
+      )}
     </Container>
   );
 }
