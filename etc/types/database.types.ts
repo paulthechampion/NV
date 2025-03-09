@@ -137,7 +137,7 @@ export type Database = {
           type: string | null
           updated_at: string | null
           user_id: number | null
-          video: string
+          video_path: string
         }
         Insert: {
           auction_end_date: string
@@ -153,7 +153,7 @@ export type Database = {
           type?: string | null
           updated_at?: string | null
           user_id?: number | null
-          video: string
+          video_path: string
         }
         Update: {
           auction_end_date?: string
@@ -169,7 +169,7 @@ export type Database = {
           type?: string | null
           updated_at?: string | null
           user_id?: number | null
-          video?: string
+          video_path?: string
         }
         Relationships: [
           {

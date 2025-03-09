@@ -1,67 +1,69 @@
-import { useVideoPlayer, VideoView } from "expo-video";
-import React, { forwardRef, useImperativeHandle } from "react";
-import { Pressable, Text, useWindowDimensions, View } from "react-native";
-import { VStack } from "./ui/vstack";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useVideoPlayer, VideoView } from 'expo-video'
+import React, { forwardRef, useImperativeHandle } from 'react'
+import { Pressable, Text, useWindowDimensions, View } from 'react-native'
+import { VStack } from './ui/vstack'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { Image } from "./ui/image";
-import { HStack } from "./ui/hstack";
-import { useRouter } from "expo-router";
-import { Box } from "./ui/box";
-import { Ionicons } from "@expo/vector-icons";
+import { Image } from './ui/image'
+import { HStack } from './ui/hstack'
+import { useRouter } from 'expo-router'
+import { Box } from './ui/box'
+import { Ionicons } from '@expo/vector-icons'
 
-const CUSTOM_TAB_HEIGHT = 80;
+const CUSTOM_TAB_HEIGHT = 80
 
 export interface VideoHandler {
-  pause: () => void;
-  play: () => void;
+  pause: () => void
+  play: () => void
 }
 
 interface VideoProps {
-  comments?: number;
-  favorites?: number;
-  item: Post;
+  comments?: number
+  favorites?: number
+  item: PostItem
 }
 
 export const Video = forwardRef<VideoHandler, VideoProps>(
   ({ comments = 0, favorites = 0, item }, ref) => {
-    const { postType, videoSource } = item;
-    const insets = useSafeAreaInsets();
-    const router = useRouter();
-    const { width, height: windowHeight } = useWindowDimensions();
-    const height = windowHeight - insets.top;
+    const { postType, videoSource } = item
+    const insets = useSafeAreaInsets()
+    const router = useRouter()
+    const { width, height: windowHeight } = useWindowDimensions()
+    const height = windowHeight - insets.top
+
+    console.log('videoSource', videoSource)
 
     const player = useVideoPlayer(videoSource, (player) => {
-      player.loop = true;
-    });
+      player.loop = true
+    })
 
     useImperativeHandle(ref, () => ({
       pause: () => player.pause(),
       play: () => player.play(),
-    }));
+    }))
 
     /**
      * Toggle video playing / pause
      */
     const handleOnPressVideo = () => {
       if (player.playing) {
-        player.pause();
+        player.pause()
       } else {
-        player.play();
+        player.play()
       }
-    };
+    }
 
     const renderTotalComments = () => {
       return (
         <Text className="text-white text-md font-roboto mt-2">{comments}</Text>
-      );
-    };
+      )
+    }
 
     const renderTotalFavorites = () => {
       return (
         <Text className="text-white text-md font-roboto mt-2">{favorites}</Text>
-      );
-    };
+      )
+    }
 
     const renderUserActions = () => {
       return (
@@ -89,11 +91,11 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
 
           <Pressable
             onPress={() => {
-              player.pause();
-              if (postType === "auction") {
-                router.navigate("/bid");
+              player.pause()
+              if (postType === 'auction') {
+                router.navigate('/bid')
               } else {
-                router.navigate("/purchase");
+                router.navigate('/purchase')
               }
             }}
           >
@@ -102,8 +104,8 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
             </Box>
           </Pressable>
         </VStack>
-      );
-    };
+      )
+    }
 
     const renderVideoMeta = () => {
       return (
@@ -115,14 +117,16 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
           <View className="rounded-full w-[48] h-[48]">
             <Image
               alt="Profile Picture"
-              source={{ uri: "https://picsum.photos/48" }}
+              source={{ uri: 'https://picsum.photos/48' }}
               className="w-[48] h-[48] rounded-full"
             />
           </View>
-          <Text className="text-white font-bold text-2xl">Festus SZN ICE</Text>
+          <Text className="text-white font-bold text-2xl">
+            {item.user.displayName}
+          </Text>
         </HStack>
-      );
-    };
+      )
+    }
 
     return (
       <View style={{ width, height }}>
@@ -139,6 +143,6 @@ export const Video = forwardRef<VideoHandler, VideoProps>(
 
         {renderVideoMeta()}
       </View>
-    );
-  }
-);
+    )
+  },
+)
