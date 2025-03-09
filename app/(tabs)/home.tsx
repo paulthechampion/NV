@@ -14,13 +14,8 @@ import { VideoSource } from "expo-video";
 import { useNavigation } from "expo-router";
 import { Container, Header } from "@/components/ui/custom";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { postServices, PostWithRelations } from "@/etc/services/supabase";
 
-interface Post {
-  id: number;
-  postType: "auction" | "direct_sale";
-  videoSource: VideoSource;
-}
+import Posts from "@/etc/services/posts";
 
 export default function HomeTab() {
   const insets = useSafeAreaInsets();
@@ -31,11 +26,11 @@ export default function HomeTab() {
   const height = windowHeight - insets.top;
   const viewabilityConfig = useRef({ viewAreaCoveragePercentThreshold: 50 });
 
-  const videosRef = useRef<FlatList<PostWithRelations>>(null);
+  const videosRef = useRef<FlatList<Post>>(null);
   const videoRefs = useRef<VideoHandler[]>([]);
   const activeIndex = useRef(0);
 
-  const [posts, setPosts] = useState<PostWithRelations[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,9 +38,10 @@ export default function HomeTab() {
     try {
       setIsLoading(true);
       setError(null);
-      const fetchedPosts = await postServices.getPostsForHome();
-      setPosts(fetchedPosts);
+      const allPosts = await Posts.getAll();
+      setPosts(allPosts);
     } catch (err) {
+      console.log("err", err);
       setError(err instanceof Error ? err.message : "Failed to fetch posts");
     } finally {
       setIsLoading(false);

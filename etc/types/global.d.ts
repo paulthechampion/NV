@@ -1,7 +1,9 @@
 export {};
 
 import type { VideoSource } from "expo-video";
+import { Database } from "./database.types";
 
+type Tables = Database["public"]["Tables"];
 declare global {
   type StringOrNull = string | null;
   type NumberOrNull = number | null;
@@ -20,14 +22,16 @@ declare global {
   }
 
   type PostType = "auction" | "direct_sale";
-  interface Post {
-    id: number;
-    user_id?: string;
-    title?: string;
-    content?: string;
-    postType: PostType;
-    videoSource: VideoSource;
-  }
+
+  type PostWithRelations = Tables["posts"]["Row"] & {
+    user: Tables["users"]["Row"];
+    likes: number;
+    comments: number;
+    views: number;
+    bids: number;
+  };
+
+  interface Post extends PostWithRelations {}
 
   type NotificationType =
     | "follow"

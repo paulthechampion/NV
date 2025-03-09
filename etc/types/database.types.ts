@@ -91,22 +91,19 @@ export type Database = {
       }
       likes: {
         Row: {
-          created_at: string | null
           id: number
           post_id: number | null
-          total_likes: number
+          user_id: number | null
         }
         Insert: {
-          created_at?: string | null
           id?: never
           post_id?: number | null
-          total_likes?: number
+          user_id?: number | null
         }
         Update: {
-          created_at?: string | null
           id?: never
           post_id?: number | null
-          total_likes?: number
+          user_id?: number | null
         }
         Relationships: [
           {
@@ -114,6 +111,13 @@ export type Database = {
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -132,8 +136,8 @@ export type Database = {
           title: string
           type: string | null
           updated_at: string | null
-          user_id: string | null
-          video_url: string
+          user_id: number | null
+          video: string
         }
         Insert: {
           auction_end_date: string
@@ -148,8 +152,8 @@ export type Database = {
           title: string
           type?: string | null
           updated_at?: string | null
-          user_id?: string | null
-          video_url: string
+          user_id?: number | null
+          video: string
         }
         Update: {
           auction_end_date?: string
@@ -164,10 +168,18 @@ export type Database = {
           title?: string
           type?: string | null
           updated_at?: string | null
-          user_id?: string | null
-          video_url?: string
+          user_id?: number | null
+          video?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "posts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       users: {
         Row: {
@@ -177,6 +189,7 @@ export type Database = {
           id: number
           last_logged_in: string | null
           name: string
+          role: string | null
           tags: string[] | null
           updated_at: string | null
           user_id: string | null
@@ -188,6 +201,7 @@ export type Database = {
           id?: never
           last_logged_in?: string | null
           name: string
+          role?: string | null
           tags?: string[] | null
           updated_at?: string | null
           user_id?: string | null
@@ -199,6 +213,7 @@ export type Database = {
           id?: never
           last_logged_in?: string | null
           name?: string
+          role?: string | null
           tags?: string[] | null
           updated_at?: string | null
           user_id?: string | null
