@@ -1,6 +1,5 @@
 import "@/global.css";
 import React, { useEffect, useState } from "react";
-import { seedServices } from "@/etc/services/supabase";
 import { useFonts } from "expo-font";
 import {
   useFonts as useGoogleFonts,
