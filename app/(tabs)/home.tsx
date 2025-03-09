@@ -70,6 +70,10 @@ export default function HomeTab() {
           displayName: item.users.name,
           avatar: '',
         },
+        likes: item.likes,
+        comments: item.comments,
+        bids: item.bids,
+        views: item.views,
       }
 
       return (

@@ -46,7 +46,7 @@ const fetchAllPosts = async () => {
 
     return Promise.resolve({
       ...rest,
-      comments: total_comments.length ?? 0,
+      comments: total_comments[0].count ?? 0,
       views: total_views[0].count ?? 0,
       bids: total_bids[0].count ?? 0,
       likes: total_likes[0].count ?? 0,

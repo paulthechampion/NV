@@ -51,6 +51,10 @@ declare global {
       displayName: string
       avatar: string
     }
+    comments: number
+    likes: number
+    views: number
+    bids: number
   }
 
   type NotificationType =
