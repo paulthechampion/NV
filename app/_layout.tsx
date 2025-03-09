@@ -1,5 +1,6 @@
 import "@/global.css";
 import React, { useEffect, useState } from "react";
+import { seedServices } from "@/etc/services/supabase";
 import { useFonts } from "expo-font";
 import {
   useFonts as useGoogleFonts,
@@ -62,17 +63,21 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    if (loaded || error || googleFontsLoaded || googleFontsError) {
-      if (error) {
-        console.log("Error loading fonts:", error);
-      }
+    const initApp = async () => {
+      if (loaded || error || googleFontsLoaded || googleFontsError) {
+        if (error) {
+          console.log("Error loading fonts:", error);
+        }
 
-      if (googleFontsError) {
-        console.log("Error loading Google Fonts:", googleFontsError);
-      }
+        if (googleFontsError) {
+          console.log("Error loading Google Fonts:", googleFontsError);
+        }
 
-      SplashScreen.hideAsync();
-    }
+        await SplashScreen.hideAsync();
+      }
+    };
+
+    initApp();
   }, [loaded, error, googleFontsError, googleFontsLoaded]);
 
   if (!loaded && !error) {
