@@ -9,18 +9,7 @@ declare global {
   type NumberOrNull = number | null
   type BooleanOrNull = boolean | null
 
-  interface User {
-    contact_number: string | null
-    created_at: string | null
-    email: string
-    id: number
-    last_logged_in: string | null
-    name: string
-    role: string | null
-    tags: string[] | null
-    updated_at: string | null
-    user_id: string | nul
-  }
+  type User = Tables['users']['Row']
 
   type PostType = 'auction' | 'direct_sale'
 
@@ -87,6 +76,16 @@ declare global {
     comment?: {
       id: number
       content: string
+    }
+  }
+
+  type Bid = Tables['bids']['Row']
+
+  interface BidItem extends Omit<Bid, 'user_id'> {
+    user: {
+      id: number
+      displayName: string
+      avatar_url: string
     }
   }
 }

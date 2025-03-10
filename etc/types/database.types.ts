@@ -16,7 +16,7 @@ export type Database = {
           post_id: number | null
           price: number
           updated_at: string | null
-          user_id: string | null
+          user_id: number | null
         }
         Insert: {
           created_at?: string | null
@@ -24,7 +24,7 @@ export type Database = {
           post_id?: number | null
           price: number
           updated_at?: string | null
-          user_id?: string | null
+          user_id?: number | null
         }
         Update: {
           created_at?: string | null
@@ -32,7 +32,7 @@ export type Database = {
           post_id?: number | null
           price?: number
           updated_at?: string | null
-          user_id?: string | null
+          user_id?: number | null
         }
         Relationships: [
           {
@@ -40,6 +40,13 @@ export type Database = {
             columns: ["post_id"]
             isOneToOne: false
             referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bids_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -183,6 +190,8 @@ export type Database = {
       }
       users: {
         Row: {
+          address: string | null
+          avatar_url: string | null
           contact_number: string | null
           created_at: string | null
           email: string
@@ -195,6 +204,8 @@ export type Database = {
           user_id: string | null
         }
         Insert: {
+          address?: string | null
+          avatar_url?: string | null
           contact_number?: string | null
           created_at?: string | null
           email: string
@@ -207,6 +218,8 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
+          address?: string | null
+          avatar_url?: string | null
           contact_number?: string | null
           created_at?: string | null
           email?: string
@@ -254,7 +267,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      bid:
+        | {
+            Args: {
+              p_post_id: number
+              p_user_id: number
+              p_value: number
+            }
+            Returns: {
+              created_at: string | null
+              id: number
+              post_id: number | null
+              price: number
+              updated_at: string | null
+              user_id: number | null
+            }
+          }
+        | {
+            Args: {
+              p_post_id: string
+              p_user_id: string
+              p_value: number
+            }
+            Returns: {
+              created_at: string | null
+              id: number
+              post_id: number | null
+              price: number
+              updated_at: string | null
+              user_id: number | null
+            }
+          }
     }
     Enums: {
       [_ in never]: never

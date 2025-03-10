@@ -91,9 +91,9 @@ export const Video = forwardRef<VideoHandler, VideoProps>(({ item }, ref) => {
           onPress={() => {
             player.pause()
             if (postType === 'auction') {
-              router.navigate('/bid')
+              router.navigate(`/bid/${item.id}`)
             } else {
-              router.navigate('/purchase')
+              router.navigate(`/purchase/${item.id}`)
             }
           }}
         >

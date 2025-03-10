@@ -5,13 +5,13 @@ const fetchAllPosts = async () => {
     .from('posts')
     .select(
       `
-    *,
-    users (*),
-    total_views:views!post_id(count),
-    total_likes:likes!post_id(count),
-    total_bids:bids!post_id(count),
-    total_comments:comments!post_id(count)
-  `,
+      *,
+      users (*),
+      total_views:views!post_id(count),
+      total_likes:likes!post_id(count),
+      total_bids:bids!post_id(count),
+      total_comments:comments!post_id(count)
+      `,
     )
     .range(0, 10)
 
@@ -58,8 +58,32 @@ const fetchAllPosts = async () => {
   return Promise.all(formattedData)
 }
 
+const fetchPost = async (postId: number) => {
+  let { data, error } = await supabase
+    .from('posts')
+    .select(
+      `
+      *,
+      users (*),
+      total_views:views!post_id(count),
+      total_likes:likes!post_id(count),
+      total_bids:bids!post_id(count),
+      total_comments:comments!post_id(count)
+      `,
+    )
+    .eq('id', postId)
+    .single()
+
+  if (error) {
+    return null
+  }
+
+  return data
+}
+
 const Posts = {
   getAll: fetchAllPosts,
+  get: fetchPost,
 }
 
 export default Posts
